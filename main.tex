@@ -1,0 +1,3620 @@
+\documentclass{mathjournal}
+
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\emergencystretch=3em
+
+\medmuskip=3mu plus 2mu minus 2mu
+\thickmuskip=4mu plus 3mu
+\displaywidowpenalty=10000
+\interfootnotelinepenalty=10000
+
+
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\definecolor{myblue}{rgb}{0.21, 0.34, 0.74}
+\definecolor{mygrey}{rgb}{0.55, 0.57, 0.67}
+\definecolor{myred}{rgb}{0.79, 0.0, 0.09}
+
+
+\newcommand{\ndpr}[1]{ {\colorbox{magenta}{\color{white} \textsf{PR}} \color{magenta}{#1}} }
+
+\usepackage{graphicx}
+\makeatletter
+\newcommand{\safeincludegraphics}[2][]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \fbox{\begin{minipage}{0.86\linewidth}\centering\small
+    \textbf{Missing figure file:} \texttt{\detokenize{#2}}.\\[0.35em]
+    The manuscript source compiles without the external figure; replace this box by the indicated file in the final version.
+    \end{minipage}}}%
+}
+\makeatother
+\usepackage{enumitem}
+\usepackage{bbm}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{upgreek}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage[scr=boondoxo]{mathalfa}
+
+\usepackage{comment}
+\usepackage{float}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=normalfont,labelsep=period}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+
+\usepackage{cite}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksopen=true,hypertexnames=false}
+\pdfstringdefDisableCommands{\let\unskip\empty}
+\usepackage[noabbrev,capitalize,nameinlink]{cleveref}
+\usepackage{stmaryrd}
+
+\makeatletter
+
+\renewcommand{\@setaddresses}{%
+  \par\bigskip
+  \noindent\begin{minipage}{\textwidth}
+  \footnotesize
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedright
+    \textbf{Borjan Geshkovski}\par
+    Inria \& Laboratoire Jacques-Louis Lions\par
+    Sorbonne Universit\'e\par
+    4 Place Jussieu\par
+    75005 Paris, France\par
+    E-mail: \href{mailto:borjan.geshkovski@inria.fr}{\nolinkurl{borjan.geshkovski@inria.fr}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedright
+    \textbf{Hugo Koubbi}\par
+    CEREMADE\par
+    Universit\'e Paris-Dauphine -- PSL\par
+    Place du Mar\'echal de Lattre de Tassigny\par
+    75775 Paris Cedex 16, France\par
+    E-mail: \href{mailto:koubbi@ceremade.fr}{\nolinkurl{koubbi@ceremade.fr}}
+  \end{minipage}
+  \par\vspace{0.5cm}
+  \noindent\begin{minipage}[t]{0.48\textwidth}
+    \raggedright
+    \textbf{Yury Polyanskiy}\par
+    Department of EECS\par
+    Massachusetts Institute of Technology\par
+    77 Massachusetts Avenue\par
+    Cambridge, MA 02139, USA\par
+    E-mail: \href{mailto:yp@mit.edu}{\nolinkurl{yp@mit.edu}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedright
+    \textbf{Philippe Rigollet}\par
+    Department of Mathematics\par
+    Massachusetts Institute of Technology\par
+    77 Massachusetts Avenue\par
+    Cambridge, MA 02139-4307, USA\par
+    E-mail: \href{mailto:rigollet@math.mit.edu}{\nolinkurl{rigollet@math.mit.edu}}
+  \end{minipage}
+  \end{minipage}\par
+}
+\makeatother
+\renewcommand{\bibliofont}{\small\setlength{\baselineskip}{11pt}\interlinepenalty=10000\relax}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}{Problem}
+
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{example}{Example}{Examples}
+\crefname{problem}{Problem}{Problems}
+\crefname{claim}{Claim}{Claims}
+
+
+\newcommand{\densitycell}[1]{%
+\begin{minipage}[c]{0.315\linewidth}
+\centering
+\makebox[\linewidth][l]{\hspace*{0.125\linewidth}\includegraphics[width=0.92\linewidth]{#1}}
+\end{minipage}%
+}
+
+\newcommand{\meshcell}[1]{%
+\begin{minipage}[c]{0.315\linewidth}
+\centering
+\includegraphics[width=\linewidth]{#1}
+\end{minipage}%
+}
+
+\newcommand{\experimentpanel}[6]{%
+\centering
+\noindent
+\densitycell{#1}\hfill
+\densitycell{#2}\hfill
+\densitycell{#3}
+
+\vspace{0.5em}
+
+\noindent
+\meshcell{#4}\hfill
+\meshcell{#5}\hfill
+\meshcell{#6}%
+}
+
+
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\argmax}{\mathrm{argmax}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\dtr}{d_{\mathrm{tr}}}
+\providecommand{\hex}{}
+\renewcommand{\hex}{\mathrm{hex}}
+
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+
+\numberwithin{equation}{section}
+
+
+
+
+\title[DYNAMIC METASTABILITY IN THE SELF-ATTENTION MODEL]
+  {Dynamic metastability in the self-attention model}
+
+\author[B. Geshkovski]{Borjan Geshkovski}
+\address[Borjan Geshkovski]{Inria \& Sorbonne Universit\'e}
+
+\author[H. Koubbi]{Hugo Koubbi}
+\address[Hugo Koubbi]{Universit\'e Paris-Dauphine}
+
+\author[Y. Polyanskiy]{Yury Polyanskiy}
+\address[Yury Polyanskiy]{MIT}
+
+\author[P. Rigollet]{Philippe Rigollet}
+\address[Philippe Rigollet]{MIT}
+
+\renewcommand{\manuscriptauthors}{%
+  \titleauthor{Borjan Geshkovski}{Inria \& Sorbonne Universit\'e}
+  \hfill
+  \titleauthor{Hugo Koubbi}{Universit\'e Paris-Dauphine}
+  \par\vspace{13pt}
+  \titleauthor{Yury Polyanskiy}{MIT}
+  \hfill
+  \titleauthor{Philippe Rigollet}{MIT}%
+}
+
+
+\date{}
+
+
+\providecommand{\V}{{\mathbb V}}
+\providecommand{\hess}{\mathrm{Hess}}
+\providecommand{\T}{\mathbb{T}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\E}{\mathbb{E}}
+\providecommand{\Sph}{\mathbb S^{d-1}}
+\providecommand{\ip}[2]{\langle #1,#2\rangle}
+\providecommand{\USA}{\mathrm{USA}}
+\providecommand{\SA}{\mathrm{SA}}
+\providecommand{\cP}{\mathcal P}
+\providecommand{\diam}{\operatorname{diam}}
+\providecommand{\argmin}{\mathrm{argmin}}
+\providecommand{\rev}[1]{{\color{red}#1}}
+\newenvironment{revision}{\begingroup\color{red}}{\endgroup}
+\def\S{\mathbb{S}}
+\def\esssup{{\rm esssup}}
+\def\essinf{{\rm essinf}}
+\renewcommand\Re{{\operatorname{Re}}}
+\renewcommand\Im{{\operatorname{Im}}}
+\makeatletter
+\providecommand{\proj}{\@ifnextchar\bgroup{\proj@arg}{\boldsymbol{\mathsf{P}}^\perp}}
+\newcommand{\proj@arg}[1]{\boldsymbol{\mathsf{P}}^\perp_{#1}}
+\makeatother
+
+\tikzset{
+  dot/.style={circle,fill=black,inner sep=1.45pt},
+  leaf label/.style={font=\Large, yshift=-10pt},
+  treeedge/.style={black,line width=1.25pt,line cap=round},
+  arrR/.style={red, line width=1.35pt, -{Stealth[length=4pt,width=5pt]}, line cap=round, shorten >=4.5pt},
+  arrB/.style={blue, line width=1.35pt, -{Stealth[length=4pt,width=5pt]}, line cap=round, shorten >=4.5pt},
+  arrG/.style={green!60!black, line width=1.35pt, -{Stealth[length=4pt,width=5pt]}, line cap=round, shorten >=4.5pt},
+}
+
+\usepackage{booktabs}
+\newif\ifshowremoved\showremovedfalse
+\ifshowremoved
+  \specialcomment{removedtext}{\begingroup\color{red}\par\noindent\textbf{[Removed in this revision.]}\par}{\par\endgroup}
+\else
+  \excludecomment{removedtext}
+\fi
+\usepackage{placeins}
+\newcommand{\rwpar}[1]{\par\medskip\noindent\textbf{#1.}\ \ignorespaces}
+
+
+\begin{document}
+\setlist[itemize,enumerate]{leftmargin=2em,itemsep=0pt,parsep=0pt}
+
+
+\begin{abstract}
+We consider the self-attention model, an interacting particle system which serves as a faithful toy model for Transformers, in the low-temperature regime.  
+Starting from a well-prepared configuration of several clusters, we prove dynamic metastability in that the particles remain near these clusters for an exponentially long time, after which two of the clusters merge, and so on until a single cluster remains. 
+
+\end{abstract}
+\maketitle
+
+
+
+\section{Introduction}
+
+Introduced in 2017 with the seminal paper \cite{vaswani2017attention}, Transformers are the neural network architectures behind the successes of large language models. Their impressive results are in part due to the way they process data: inputs are length-$n$ sequences of $d$-dimensional vectors called \emph{tokens} (representing words, or patches of an image, for example), which are processed over several layers of parametrized nonlinearities. Unlike conventional neural networks, all tokens are coupled and mixed at every layer via the so-called \emph{self-attention mechanism}. 
+
+Following the particle interpretation of \cite{lu2019understanding, sander2022sinkformers} and the framework of \cite{geshkovski2024mathematical, geshkovski2024emergence}, we view layers as a continuous time variable $t$ and tokens as particles, and consider the \emph{self-attention model} 
+\begin{equation} \label{SA}
+\dot{x}_{i}(t)=\proj_{x_i(t)}\sum_{j=1}^{n}\frac{e^{\beta \langle x_i(t),x_j(t)  \rangle }}{\displaystyle \sum_{k=1}^n e^{\beta\langle x_i(t),x_k(t) \rangle }} x_{j}(t) \hspace{1cm} \text{ for } t\geq0, \tag{SA}
+\end{equation} 
+for $i\in[n]:=\{1,\ldots,n\}$, where $\proj_x := I_d-xx^\top$ ensures that the particles $x_i(t)$ evolve on the unit sphere $\S^{d-1}$.  Its single parameter $\beta\geq0$ is the inverse temperature. The model is derived from Transformers and reproduces several qualitative features of their dynamics \cite{geshkovski2024mathematical}.
+
+To analyze the dynamics and the long-time behavior of \eqref{SA}---referred to as \emph{signal propagation} in the machine learning literature \cite{noci2022signal, he2023deep, cowsik2024geometric}---one naturally looks for a Lyapunov function. This endeavor is made simpler upon observing that the partition function
+\begin{equation*}
+    \mathscr{Z}_i^\beta(t):=\sum_{k=1}^n e^{\beta\langle x_i(t), x_k(t)\rangle}
+\end{equation*}
+satisfies $e^\beta\leq \mathscr{Z}_i^\beta(t)\leq ne^\beta$. These bounds motivate the related \emph{unnormalized self-attention model}
+\begin{equation} \label{USA}
+\dot{x}_i(t) = n^{-1}\proj_{x_i(t)}\sum_{j=1}^n e^{\beta(\langle x_i(t), x_j(t)\rangle-1)} x_j(t) \hspace{1cm} \text{ for } t\geq0, \tag{USA}
+\end{equation}
+which is, up to a deterministic scalar factor, the (time-reversed) gradient flow for the energy
+\begin{equation} \label{eq: interaction.energy}
+    \mathsf{E}_\beta(x_1,\ldots,x_n):=
+    \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n e^{\beta(\langle x_i, x_j\rangle-1)}.
+\end{equation}
+Namely, if $X(t)=(x_1(t),\ldots,x_n(t))$, then
+\[
+    \dot X(t)=\frac{n}{2\beta}\,\nabla\mathsf E_\beta(X(t))
+    \qquad\text{for }t\ge0.
+\]
+The normalized flow \eqref{SA} also admits a gradient-ascent formulation for $\mathsf E_\beta$, up to a positive scalar factor, with the canonical metric on $\mathsf{T}_X(\Sph)^n$ weighted by the local partition functions \cite{geshkovski2024mathematical}.  Consequently $\mathsf E_\beta$ increases along trajectories of both \eqref{SA} and \eqref{USA}.
+
+Global maxima of $\mathsf{E}_\beta$ are configurations $(x_1,\ldots,x_n)\in(\S^{d-1})^n$ satisfying $x_1=\ldots=x_n$, which we call \emph{clusters}. With this at hand, using established tools from dynamical systems combined with an analysis of the landscape of $\mathsf{E}_\beta$, \cite{geshkovski2024mathematical, markdahl2017almost, criscitiello2024synchronization, polyanskiy2025synchronization} conclude that for almost every initial configuration, the unique solution to \eqref{SA} or \eqref{USA} converges to some cluster as $t\to+\infty$. This behavior has in fact been observed in trained Transformer models, and is referred to as \emph{token uniformity}, \emph{over-smoothing}, or \emph{rank-collapse} \cite{dong2021attention,noci2022signal} and is instrumental in calibrating weight initialization~\cite{cowsik2024geometric} and attention scaling for long context~\cite{chen2026critical,Bruno2026scalinglimits}.
+
+
+One can then ask whether for almost every initial configuration, the above convergence holds with some rate.
+The answer is affirmative---and the rate is in fact exponential---when the initial configuration lies in an open hemisphere \cite[Lemma 2.8]{geshkovski2024mathematical} or $\beta$ is small enough~\cite{chen2025quantitative} where the model is a perturbation of the classical Kuramoto model~\cite{moralespoyato2023kuramoto}. When $\beta\gg1$, this exponential convergence may not hold.
+Prompted by numerical evidence the authors in \cite[Problem 2.14]{geshkovski2024mathematical} posit that the dynamics instead manifest \emph{dynamic metastability}: particles quickly approach a few clusters, stay in the vicinity of these clusters for a very long period of time, before eventually coalescing to a single cluster in infinite time.
+See also \cite{ramsauer2021hopfield} and \cite{baker2026transformers} for evidence of this phenomenon for trained models.
+Since the appearance of a single cluster in long time is interpreted as a negative property by practitioners in the empirical literature cited above, alluding to a lack of expressivity, we can view metastability as a desideratum. 
+The goal of this paper is to describe and prove the appearance of the metastability phenomenon for both \eqref{SA} and \eqref{USA}, illustrated in Figure \ref{fig:energy-staircase}. 
+
+\begin{figure}[H]
+\centering
+\safeincludegraphics[width=0.86\linewidth]{figures/usa_energy_staircase.pdf}
+\caption{Energy for $n=20$ particles solving \eqref{USA} on the circle, initially arranged in $N+1=5$ clusters of four. As $\beta\to\infty$, the energy, evaluated at the trajectory along an appropriate clock, converges to a step function with well-identified values, with jumps at well-identified times $T_1,\ldots,T_{N}$. Jumps correspond to mergers of neighboring clusters.}
+\label{fig:energy-staircase}
+\end{figure}
+
+
+\subsection{From two clusters to the full cascade}
+\label{sec:two-cluster-intuition}
+\label{sec:result-in-brief}
+
+To explain and prove the mechanisms behind the cascade shown in Figure \ref{fig:energy-staircase}, which is our main Theorem~\ref{thm:cascade}, we consider  $n$ particles initially grouped into $N+1$ clusters, where $N$ is fixed, indexed by the blocks $D$ of a partition $\cP^{(0)}$ of $[n]$ (thus $|\cP^{(0)}|=N+1$). More specifically, denoting by $d(\cdot,\cdot)$ the geodesic distance on the sphere, we assume  that, for given points $w_D\in\Sph$,
+\[
+\max_{i,j\in D}d(x_i(0),x_j(0))\le\left(\frac{1}{\beta\log\beta}\right)^{\frac12},
+\qquad
+\max_{i\in D}d(x_i(0),w_D)\le\left(\frac{1}{\beta\log\beta}\right)^{\frac12}.
+\]
+This choice is spurred by the simple observation $e^{\beta(\langle x,y\rangle-1)}=e^{-\frac{\beta}{2}|x-y|^2}$, whereby the interaction kernel (in \eqref{SA}, say) is a Gaussian with variance $1/\beta$, and is thus of order one at distances of order $\beta^{-1/2}$. Actually the distances assumed above even ensure 
+\[
+e^{-\frac{1}{2\log\beta}}
+\le e^{-\frac{\beta}{2}|x_i(0)-x_j(0)|^2}\le1
+\qquad(i,j\in D),
+\]
+so that this kernel converges to $1$ as $\beta\to+\infty$ uniformly within each initial cluster.
+
+A byproduct of the above consideration is that, when looking at particles within one cluster, indexed by $D$, one can essentially ``ignore'' their interactions with particles from the other clusters, since they are all initially exponentially small in $\beta$. In turn, it is not hard to show that if these interactions are omitted, the particles within the cluster attract each other and their mutual distances decay exponentially in time at a rate independent of $\beta$~\cite[Lemma 2.8]{geshkovski2024mathematical}. Lemma~\ref{lem:block-contraction} formalizes this intuition by controlling the interactions with the other clusters and ensures that there exist $C_*,\kappa>0$, independent of $\beta$, such that
+\[
+\max_{i,j\in D}d(x_i(C_*\beta),x_j(C_*\beta))
+\le e^{-2\kappa\beta}
+\qquad(D\in\cP^{(0)}).
+\]
+We next ask how long the particles in the cluster indexed by $D$ remain near their initial position. Their mutual attraction cannot pull them outside the (slightly enlarged) initial spherical cap $\{x\in\Sph\colon d(x,w_D)\leq 2(\beta\log\beta)^{-1/2}\}$, and only the particles outside $D$ can produce such a movement. However the interaction with these outside particles is exponentially small when the latter stay a fixed positive distance away from said spherical cap. Lemma~\ref{lem:cap-drift} formalizes this intuition and ensures that for some $c_1>0$, depending on this separation but not on $\beta$, 
+\[
+\max_{i\in D}d(x_i(\tau),w_D)
+\le 2\left(\frac{1}{\beta\log\beta}\right)^{\frac12}
+\qquad
+(0\le\tau\le e^{c_1\beta}),
+\]
+for sufficiently large $\beta$. Thus the particles within each initial cluster concentrate in time $O(\beta)$, while remaining near their initial location up to time $e^{c_1\beta}$---a two timescale regime.
+
+While the initial clusters remain near their initial positions for an exponentially long time, the clusters eventually have to approach one another. We now want to describe the first merger. Let $D_1,D_2$ be the two closest initial clusters, with $m_1=|D_1|$ and $m_2=|D_2|$. Since the time needed for them to approach one another tends to infinity as $\beta\to\infty$, we seek a rescaling under which this merger occurs in $O(1)$ time.
+To find this rescaling, we first suppose that all particles within each of these two clusters occupy the same position, and neglect all other clusters. Let $\theta(\tau)$ be the angle between these two positions and set $Q(\tau)=e^{-\beta(1-\cos\theta(\tau))}$. 
+For \eqref{SA}, a particle in $D_1$ interacts with $m_1$ particles at its own position, each with weight $1$, and $m_2$ particles at the other position, each with weight $Q(\tau)$. 
+We thus find
+\[
+\frac{\mathrm d\theta}{\mathrm d\tau}(\tau)
+=-Q(\tau)\sin\theta(\tau)
+\begin{cases}
+\displaystyle\frac{m_1+m_2}{n},&\eqref{USA},\\[3mm]
+\displaystyle\frac{m_2}{m_1+m_2Q(\tau)}
++\frac{m_1}{m_2+m_1Q(\tau)},&\eqref{SA}.
+\end{cases}
+\]
+When $Q(\tau)$ is small, we obtain
+\[
+\frac{\mathrm d\theta}{\mathrm d\tau}(\tau)
+=-\bigl(c+O(Q(\tau))\bigr)Q(\tau)\sin\theta(\tau),
+\qquad
+c=
+\begin{cases}
+\frac{m_1+m_2}{n},&\eqref{USA},\\[2mm]
+\frac{m_2}{m_1}+\frac{m_1}{m_2},&\eqref{SA}.
+\end{cases}
+\]
+The remainder vanishes for \eqref{USA}. 
+
+We seek to use this equation to find the time $\tau$ at which the two clusters merge, and the very beginning of this section hints happens when
+\begin{equation} \label{eq:diam-cond}
+\theta(\tau)
+\le \left(\frac{1}{\beta\log\beta}\right)^{\frac12}.
+\end{equation}
+But our Proposition~\ref{prop:scalar-law} justifies the two-cluster approximation used above (with relative error $O(\beta^{-1/3})$ in the angular velocity) only until $\theta(\tau)=(\log \beta/\beta)^{1/2}$.
+This angle is larger than the one in \eqref{eq:diam-cond}. We therefore proceed in two steps: we first compute the time needed to reach this intermediate angle, and then estimate the additional time needed to satisfy \eqref{eq:diam-cond}.
+
+For the first step, the approximate two-cluster equation suggests the clock
+\[
+\frac{\mathrm d\tau_\beta}{\mathrm dt}(t)
+=\frac{\log\beta}{Q(\tau_\beta(t))}.
+\]
+The chain rule gives
+\[
+\frac{\mathrm d}{\mathrm dt}
+\log\tan\left(\frac{\theta(\tau_\beta(t))}{2}\right)
+=-\bigl(c+O(Q(\tau_\beta(t)))\bigr)\log\beta.
+\]
+Let $s<t$ satisfy $\theta(\tau_\beta(s))=\theta_0$ and $\theta(\tau_\beta(t))=(\log \beta/\beta)^{1/2}$ where $\theta_0\in(0,\pi)$ is independent of $\beta$. Integration gives
+\[
+(c+o(1))(t-s)\log\beta
+=
+\log\frac{\tan(\theta_0/2)}
+{\tan\left(\frac12\sqrt{\frac{\log\beta}{\beta}}\right)}
+=
+\frac12\log\beta+O(\log\log\beta),
+\]
+and hence $t-s=\frac{1}{2c}+o(1)$. This explains the factor $\log\beta$ in the clock.
+
+For the second step, we return to the exact two-cluster equation, without expanding in $Q(\tau)$. Let $t_+$ be the first accelerated time after $t$ such that $\theta(\tau_\beta(t_+))$ satisfies \eqref{eq:diam-cond}. Since $0<Q(\tau)\le1$, the exact equation gives, for sufficiently large $\beta$,
+\[
+\frac{\mathrm d}{\mathrm du}\theta(\tau_\beta(u))
+\le-\frac{\log\beta}{n}\theta(\tau_\beta(u))
+\qquad(t\le u\le t_+).
+\]
+Integrating we obtain
+\[
+\begin{aligned}
+0\le t_+-t\le\frac{n}{\log\beta}
+\log\frac{\theta(\tau_\beta(t))}
+{\theta(\tau_\beta(t_+))}=n\frac{\log\log\beta}{\log\beta}=o(1),
+\end{aligned}
+\]
+and hence $t_+-s=\frac{1}{2c}+o(1)$. Corollary~\ref{cor:timing} formalizes this intuition rigorously for the full particle system.
+
+The above calculations also give the plateau reached after the merger and the size of the jump in the limiting energy displayed in Figure \ref{fig:energy-staircase}. Indeed, for two clusters containing all $n=m_1+m_2$ particles,
+\[
+\begin{aligned}
+\mathsf E_\beta(X(\tau_\beta(t)))
+=\frac{1}{n^2}
+\sum_{i,j\in D_1\cup D_2}
+e^{-\frac{\beta}{2}
+|x_i(\tau_\beta(t))-x_j(\tau_\beta(t))|^2}
+&=\frac{m_1^2+m_2^2+2m_1m_2Q(\tau_\beta(t))}{n^2}\\
+&\longrightarrow
+\begin{cases}
+\frac{m_1^2+m_2^2}{n^2},&Q(\tau_\beta(t))\to0,\\[2mm]
+1,&Q(\tau_\beta(t))\to1.
+\end{cases}
+\end{aligned}
+\]
+The jump is therefore
+$
+1-\frac{m_1^2+m_2^2}{n^2}
+=\frac{2m_1m_2}{n^2}.
+$
+
+The preceding discussion describes a single merger. Starting from $N+1$ initial clusters, we seek to apply this argument $N$ times, as to prove Theorem~\ref{thm:cascade}. To justify this iteration, we impose the stronger condition of ``hierarchical preparation'' in Definition~\ref{def:SHCP}. Under this assumption, the distances between the initial clusters uniquely determine the entire merger tree and the order of the binary mergers\footnote{To avoid additional technicalities, our theorem doesn't cover the case in which three clusters merge at the same time, which can be envisaged as an extension.}. Indeed at each stage, the next pair is closer than every competing pair by a distance gap independent of $\beta$, so its interaction is exponentially stronger. Lemma~\ref{lem:cap-drift} keeps the particles inside the spherical caps specified for each stage, ensuring that the next merger remains the one prescribed by the initial configuration.
+
+We must also ensure that the particles within each cluster remain exponentially close while another cluster approaches. 
+The contraction argument at the beginning of this section uses the separation from other clusters, which is lost during a merger. In fact mutual distances between particles need not decrease during this encounter. Instead, we estimate by how much they can increase.
+We start each induction step at an original time $\tau_0$ when every cluster has diameter $\le e^{-2\kappa\beta}$. For the first step, this estimate holds at $\tau_0=C_*\beta$ by Lemma~\ref{lem:block-contraction}. For a cluster whose particles are indexed by $D\subset[n]$, the same lemma gives
+\[
+|x_i(\tau)-x_j(\tau)|^2
+\le e^{-4\kappa\beta}
+\exp\left(C_0\int_{\tau_0}^{\tau}\mathscr L_D(s)\,\mathrm ds\right)
+\qquad(i,j\in D),
+\]
+where
+\[
+\mathscr L_D(s)
+:=
+\sum_{k\notin D}\sup_{a\in D}
+\left[
+\left(1+\beta\sin^2 d(x_a(s),x_k(s))\right)
+e^{-\beta(1-\cos d(x_a(s),x_k(s)))}
+\right].
+\]
+We follow the approaching clusters $D_1,D_2$ from $\tau_0$ until the first time $\tau_+$ when
+\[
+\max_{i,j\in D_1\cup D_2}d(x_i(\tau_+),x_j(\tau_+))
+\le\left(\frac{1}{\beta\log\beta}\right)^\frac12.
+\]
+Let $\tau_-$ be the intermediate time when the angle between representative particles first reaches $(\log\beta/\beta)^{1/2}$.
+On $[\tau_0,\tau_-]$, Proposition~\ref{prop:scalar-law} and the estimates leading to \eqref{eq:diam-integrated-bound} give\footnote{The first inequality is actually identical to that used in \cite[Eq.~(2.4) and Lemma~2.2]{geshkovski2024number}, exploiting the identity $\frac{\mathrm d}{\mathrm dr}(r e^{-\beta r^2/2})=(1-\beta r^2)e^{-\beta r^2/2}$ to compute the means and covariances of the first two derivatives of a Gaussian kernel density estimator.}
+\[
+\mathscr L_D(\tau)
+\le C\bigl(1+\beta\sin^2\theta(\tau)\bigr)Q(\tau),
+\qquad
+-\dot\theta(\tau)\ge\frac c2Q(\tau)\sin\theta(\tau).
+\]
+Combining both inequalities and changing variables,
+\[
+\int_{\tau_0}^{\tau_-}\mathscr L_D(s)\,\mathrm ds
+\le C\int_{\sqrt{\log\beta/\beta}}^{\theta(\tau_0)}
+\left(\frac1{\sin u}+\beta\sin u\right)\,\mathrm du
+\le C\beta.
+\]
+The proof of Theorem~\ref{thm:cascade}, using Corollary~\ref{cor:timing}, extends the integral bound up to $\tau_+$.
+Consequently,
+\[
+|x_i(\tau)-x_j(\tau)|^2
+\le e^{-(4\kappa-C)\beta}
+\qquad(i,j\in D,\ \tau_0\le\tau\le\tau_+).
+\]
+Since $C$ is independent of $\kappa$, choosing $\kappa$ sufficiently large keeps the particles exponentially close on this entire interval.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:main} contains the precise hypothesis and setup on the initial configuration, the statement of the main result, and a discussion on related work. Then in Section~\ref{sec:geometric} we present some preliminary lemmas and in Section~\ref{sec:stagewise} all the relevant estimates on the dynamics during one stage of the evolution. We conclude the proof of the main result by induction over the merger tree in Section~\ref{sec:induction}.
+
+\subsection*{Acknowledgments}
+We thank Yvain Bruned for pointing out the connection with Kruskal's algorithm.
+
+B.G. was supported by a Sorbonne \'Emergences grant and a gift from Google. Y.P. was supported in part by the MIT-IBM Watson AI Lab and by the National Science Foundation under Grant No CCF-2131115. P.R. was supported by NSF grants DMS-2022448, CCF-2106377, and DMS-2509011, and by a gift from Apple.
+\smallskip
+
+\noindent
+\textbf{Lean formalization.} The main result and the lemmas it relies on have been certified in Lean. Code is available at \href{https://github.com/borjanG/2026-metastable-formalized}{\texttt{borjanG/2026-metastable-formalized}}.
+
+\section{Main result}
+\label{sec:main}
+
+\subsection{Setup}
+
+Let $d\ge 2$. For $w\in\Sph$ and $r\in[0,\pi)$ we write
+$S(w,r):=\{x\in\Sph:\ d(x,w)\le r\}.$ For a block $A\subset[n]$, we write $|A|$ for its cardinality.
+
+We encode the initial clusters by a rooted full binary merger tree, which we describe by means of a nested family of partitions
+\begin{equation} \label{eq: partitions}
+\cP^{(0)}\prec \cP^{(1)}\prec\cdots\prec \cP^{(N)}=\{[n]\},
+\end{equation}
+where each $\cP^{(\ell+1)}$ is obtained from $\cP^{(\ell)}$ by merging exactly two blocks. We denote that pair by $(B_\ell,C_\ell)$ and its union by $A_\ell:=B_\ell\cup C_\ell$.
+The blocks $B_\ell$ and $C_\ell$ are called the \emph{children} of $A_\ell$. We say that $B_\ell$ and $C_\ell$ are the \emph{active} blocks of stage $\ell$, and that the other blocks of $\cP^{(\ell)}$ are \emph{inactive} at stage $\ell$.
+Every block appearing in one of the partitions $\cP^{(\ell)}$ is called a \emph{node of the merger tree}. The root is the final node $[n]$, and a \emph{non-root node} is a node different from the root, that is, a node $A\subsetneq[n]$. An \emph{internal node} is a node with two children. If $A$ is a non-root node, there is a unique stage $p(A)\in\{0,\dots,N-1\}$ such that $A$ is one of the two children of $A_{p(A)}$.
+
+\begin{definition}
+\label{def:SHCP}
+A nested family of partitions \eqref{eq: partitions}
+together with spherical caps
+\[
+S_A:=S(w_A,r_A),\qquad A\text{ a non-root node},\quad w_A\in\Sph,\quad r_A\in[0,\frac{\pi}{2}),
+\]
+is called a hierarchical preparation if the following hold.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=3em]
+\item 
+If $A\subsetneq[n]$ is an internal node with children $A^-$ and $A^+$, then
+\[
+S_{A^-}\cup S_{A^+}\subset S_A.
+\]
+
+\item 
+For each stage $\ell\in\{0,\dots,N-1\}$, define 
+\[
+\underline\delta_\ell:=\dist(S_{B_\ell},S_{C_\ell}),
+\qquad
+\overline\delta_\ell:=\sup_{x\in S_{B_\ell},\,y\in S_{C_\ell}} d(x,y).
+\]
+Assume
+\[
+0<\underline\delta_\ell\le \overline\delta_\ell<\pi.
+\]
+If the new block $A_\ell=B_\ell\cup C_\ell$ is not the root, define 
+\[
+\delta_\ell':=
+\min_{D\in \cP^{(\ell)}\setminus\{B_\ell,C_\ell\}} \dist(S_{A_\ell},S_D).
+\]
+If $A_\ell=[n]$, set
+\[
+\lambda_\ell':=2.
+\]
+Writing
+\[
+\overline\lambda_{-1}:=0,
+\qquad
+\underline\lambda_\ell:=1-\cos\underline\delta_\ell,
+\qquad
+\overline\lambda_\ell:=1-\cos\overline\delta_\ell,
+\]
+and, when $A_\ell\subsetneq[n]$,
+\[
+\lambda_\ell':=1-\cos\delta_\ell',
+\]
+we require, for every $\ell\in\{0,\dots,N-1\}$,
+\begin{equation*}
+\overline\lambda_{\ell-1}<\underline\lambda_\ell\le \overline\lambda_\ell<\lambda_\ell'.
+\end{equation*}
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \safeincludegraphics[width=0.94\linewidth]{figures/six_cluster_configuration_to_tree.pdf}
+    \caption{The six initial cluster centers of Example~\ref{ex:six-particle} and their merger tree. The green leaves represent the blocks $D_a$, each containing any fixed positive number of particles near $w_a$. The labels on the right indicate the successive partitions $\mathcal P^{(0)},\dots,\mathcal P^{(5)}$.}
+    \label{fig:six-particle-configuration-tree}
+\end{figure}
+
+\begin{example}
+\label{ex:six-particle}
+Let $\cP^{(0)}=\{D_1,\dots,D_6\}$ be a partition of $[n]$ into blocks, and write $D_I:=\bigcup_{a\in I}D_a$ for $I\subset[6]$.
+We choose the initial cluster centers $w_a:=w_{D_a}=(\cos\theta_a,\sin\theta_a)$, with $\theta_4=-20^\circ$, $\theta_5=-19^\circ$, $\theta_1=10^\circ$, $\theta_2=13^\circ$, $\theta_3=24^\circ$, and $\theta_6=31^\circ$, and take $S_{D_a}=\{w_a\}$.
+The order of the centers is therefore $4,5,1,2,3,6$, and the closest pair is $w_4,w_5$.
+Consider the merger tree $D_4,D_5\to D_{\{4,5\}}$, $D_1,D_2\to D_{\{1,2\}}$, $D_3,D_6\to D_{\{3,6\}}$, $D_{\{1,2\}},D_{\{3,6\}}\to D_{\{1,2,3,6\}}$, and $D_{\{4,5\}},D_{\{1,2,3,6\}}\to[n]$.
+We choose the caps for the non-root merged nodes $S_{D_{\{4,5\}}}=[-20^\circ,-19^\circ]$, $S_{D_{\{1,2\}}}=[10^\circ,13^\circ]$, $S_{D_{\{3,6\}}}=[24^\circ,31^\circ]$, and $S_{D_{\{1,2,3,6\}}}=[10^\circ,31^\circ]$.
+The distances $\underline\delta_\ell$ are $1^\circ$, $3^\circ$, $7^\circ$, $11^\circ$, $29^\circ$, the distances $\overline\delta_\ell$ are $1^\circ$, $3^\circ$, $7^\circ$, $21^\circ$, $51^\circ$, and the outside separations $\delta_\ell'$, for $\ell\le3$, are $29^\circ,11^\circ,11^\circ,29^\circ$.
+Thus the inequalities in Definition~\ref{def:SHCP}(ii) hold.
+
+Each block $D_a$ may contain any fixed positive number of particles. For instance, initial data satisfying
+$d(x_i^{0,\beta},w_a)\le\frac12(\beta\log\beta)^{-1/2}$ for $i\in D_a, a\in[6]$, satisfy the preparation conditions of Theorem~\ref{thm:main}.
+
+If the centers are changed so that $\theta_1=10^\circ$ and $\theta_2=11^\circ$, while $\theta_4=-20^\circ$ and $\theta_5=-19^\circ$, then $d(w_4,w_5)=d(w_1,w_2)=1^\circ$.
+The pairs involved in the first two merges have the same squared Euclidean distance, the inequality $\overline\lambda_0<\underline\lambda_1$ fails, and Theorem~\ref{thm:main} does not apply.
+\end{example}
+
+\begin{remark}[Ultrametric]
+For distinct initial blocks $B,C\in\cP^{(0)}$, let 
+\[
+r(B,C)
+:=
+\min\left\{
+\ell\in\{0,\ldots,N-1\}:
+B\cup C\subseteq A
+\text{ for some }A\in\cP^{(\ell+1)}
+\right\}
+\] 
+be the stage whose merger first places them in the same block.  Set $u(B,C):=\overline\lambda_{r(B,C)}$ and $u(B,B):=0$.  The strict ordering of the numbers $\overline\lambda_\ell$ makes $u$ an ultrametric:
+\[
+u(B,D)\le\max\{u(B,C),u(C,D)\}.
+\]
+For distinct $B,C$, Definition~\ref{def:SHCP}(i) gives
+$\underline\lambda_r\le 1-\cos d(w_B,w_C)\le\overline\lambda_r=u(B,C)$,
+where $r=r(B,C)$.  The merger hierarchy can be recovered from $u$, but the separation conditions on the spherical caps impose additional geometric requirements.
+\end{remark}
+
+
+\subsection{The main result}
+
+Let $\beta>1$.  For $s\ge0$ and a function $X:[0,\infty)\to(\Sph)^n$, define the shift operator $(\mathsf{S}_s X)(\tau):=X(s+\tau)$ for $\tau\ge0$.
+For each stage $\ell$, define 
+\begin{equation*}
+\mathsf{E}_\ell:=\frac1{n^2}\sum_{A\in\cP^{(\ell)}} |A|^2.
+\end{equation*}
+Set
+\begin{equation*}
+c_\ell:=
+\begin{cases}
+\displaystyle \frac{|B_\ell|+|C_\ell|}{n}, & \text{for }\eqref{USA},\\[2mm]
+\displaystyle \frac{|B_\ell|}{|C_\ell|}+\frac{|C_\ell|}{|B_\ell|}, & \text{for }\eqref{SA},
+\end{cases}
+\end{equation*}
+and
+\begin{equation}
+\label{eq:Tell}
+T_0:=0,
+\qquad
+T_{\ell+1}:=T_\ell+\frac1{2c_\ell},
+\qquad \ell=0,\dots,N-1,
+\end{equation}
+and define the càdlàg step function
+\begin{equation*}
+\mathsf{E}_*(t):=\sum_{\ell=0}^{N-1}\mathsf{E}_\ell\mathbbm{1}_{[T_\ell,T_{\ell+1})}(t)+\mathbbm{1}_{[T_N,\infty)}(t).
+\end{equation*}
+Since $\cP^{(N)}=\{[n]\}$, indeed $\mathsf{E}_N=1$.
+
+If $x,x'\in\Sph$ with $d(x,x')<\pi$ and $a,b>0$, let
+$\mathrm{bar}_{a,b}(x,x')$ denote the point on the minimizing geodesic
+$\gamma:[0,1]\to\Sph$, parametrized at constant speed from $x$ to $x'$:
+\[
+\mathrm{bar}_{a,b}(x,x'):=\gamma\left(\frac{b}{a+b}\right).
+\]
+Define $\zeta_A$ recursively along the merger tree by
+\[
+\zeta_A:=w_A\quad(A\in\cP^{(0)}),
+\]
+and, for $\ell=0,\ldots,N-1$,
+\[
+\zeta_{A_\ell}:=
+\begin{cases}
+\mathrm{bar}_{|B_\ell|,|C_\ell|}
+(\zeta_{B_\ell},\zeta_{C_\ell}), & \text{for }\eqref{USA},\\[1mm]
+\mathrm{bar}_{|B_\ell|^2,|C_\ell|^2}
+(\zeta_{B_\ell},\zeta_{C_\ell}), & \text{for }\eqref{SA}.
+\end{cases}
+\]
+Finally, for $\ell\in\{0,\ldots,N\}$, set
+\[
+\mu_*^{(\ell)}:=\frac1n\sum_{A\in\cP^{(\ell)}}|A|\delta_{\zeta_A}.
+\]
+We are now in a position to state our main result.
+
+\begin{theorem}
+\label{thm:main}
+Fix a nested family of partitions and spherical caps satisfying Definition~\ref{def:SHCP}, and assume $N\ge1$.  For $\beta>1$, let $X^{0,\beta}\in(\Sph)^n$ be a family of initial data satisfying
+\begin{equation}
+\label{eq:initial-visible-preparation}
+\begin{gathered}
+\max_{A\in\cP^{(0)}}\max_{i,j\in A}d(x_{i}^{0,\beta},x_{j}^{0,\beta})
+\le \left(\frac{1}{\beta\log\beta}\right)^{\frac12},\\
+\max_{A\in\cP^{(0)}} \max_{i\in A} d(x_{i}^{0,\beta},w_A)
+\le \left(\frac{1}{\beta\log\beta}\right)^{\frac12}.
+\end{gathered}
+\end{equation}
+Let $X_\beta$ solve either \eqref{USA} or \eqref{SA} with initial datum $X^{0,\beta}$.  Then there exists a time $\tau_0^\beta=O(\beta)$ such that the following holds.  Define $\tau_\beta$ by
+\begin{equation}
+\label{eq:clock}
+\begin{aligned}
+\dot\tau_\beta(t)&=
+\begin{cases}
+\begin{aligned}
+&\displaystyle
+\log\beta\min_{\substack{i\neq j\\ d(y_i^\beta(t),y_j^\beta(t))>\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}}}
+\exp\{\beta(1-\rho^\beta_{ij}(t))\},\\[-1mm]
+&\hspace{2em}\displaystyle\text{if }\max_{i\neq j}d(y_i^\beta(t),y_j^\beta(t))>\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12},
+\end{aligned}\\[5mm]
+\begin{aligned}
+&1,\\[-1mm]
+&\hspace{2em}\displaystyle\text{if }\max_{i\neq j}d(y_i^\beta(t),y_j^\beta(t))\le\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12},
+\end{aligned}
+\end{cases}\\
+\tau_\beta(0)&=0,
+\end{aligned}
+\end{equation}
+where $Y_\beta(t):=(\mathsf{S}_{\tau_0^\beta}X_\beta)(\tau_\beta(t))$ and $\rho^\beta_{ij}(t) = \langle y_i^\beta(t),y_j^\beta(t)\rangle$. The clock is understood in the absolutely continuous sense, as specified immediately after the theorem. Then the following assertions hold.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.8em]
+\item 
+For every compact set
+$K\subset[0,\infty)\setminus\{T_1,\ldots,T_N\}$,
+\begin{equation}
+\label{eq:uniform-away}
+\lim_{\beta\to\infty}
+\sup_{t\in K}\left|\mathsf E_\beta(Y_\beta(t))-\mathsf E_*(t)\right|=0 .
+\end{equation}
+\item 
+Let
+\[
+\mu_\beta(t):=\frac1n\sum_{i\in[n]}\delta_{y_i^\beta(t)}.
+\]
+For every $\ell\in\{0,\ldots,N-1\}$ and every compact set
+$K\subset(T_\ell,T_{\ell+1})$,
+\begin{equation}
+\label{eq:measure-deterministic-limit}
+\lim_{\beta\to\infty}
+\sup_{t\in K}\mathsf W_1\bigl(\mu_\beta(t),\mu_*^{(\ell+1)}\bigr)=0.
+\end{equation}
+For every compact set $K\subset(T_N,\infty)$,
+\begin{equation}
+\label{eq:measure-final-limit}
+\lim_{\beta\to\infty}
+\sup_{t\in K}\mathsf W_1\bigl(\mu_\beta(t),\mu_*^{(N)}\bigr)=0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+
+\begin{remark}[Clock]
+\label{rem:clock-construction}
+For a configuration $Z=(z_1,\ldots,z_n)$, let $F_\beta(Z)$ be the right-hand side of \eqref{eq:clock}, with all distances and scalar products evaluated at $Z$.  It is a Borel function and
+\[
+0<\min\{1,\log\beta\}\le F_\beta(Z)
+\le\max\{1,\log\beta\,e^{2\beta}\}<\infty.
+\]
+For $\widetilde X_\beta(u):=X_\beta(\tau_0^\beta+u)$, define
+\[
+\mathfrak t_\beta(u):=\int_0^u
+\frac{\mathrm dv}{F_\beta(\widetilde X_\beta(v))},
+\qquad \tau_\beta:=\mathfrak t_\beta^{-1}.
+\]
+The stated bounds make $\mathfrak t_\beta$ an increasing bi-Lipschitz bijection of $[0,\infty)$ onto itself.  Its inverse is the unique increasing absolutely continuous function satisfying \eqref{eq:clock} almost everywhere. This definition remains valid when the set of pairs in the minimum changes. Below, identities involving derivatives with respect to the accelerated time $t$ hold almost everywhere.
+\end{remark}
+
+\begin{remark}[Kruskal's algorithm]
+\label{rem:kruskal}
+The merger tree can also be obtained by Kruskal's algorithm \cite{kruskal1956shortest}. 
+Thus Kruskal's algorithm provides a finite computation of the limiting cascade without solving the ODE, and Theorem \ref{thm:main} proves that the actual dynamics realizes that prediction.
+
+We elaborate on the first claim for the sake of completeness.
+We consider the complete graph with vertex set $[n]$ and assign to each edge $\{i,j\}$ the weight \(\lambda_{ij}:=1-\cos d(x_i(0),x_j(0))\). Starting from isolated vertices, the algorithm repeatedly adds an edge of smallest weight joining two distinct connected components. After $n-1$ additions, it produces a \emph{minimum spanning tree} (MST), namely a tree connecting all vertices for which the sum of the edge weights is minimal.
+
+For the initial data in Theorem~\ref{thm:main} and sufficiently large $\beta$, edges within the same initial block satisfy $\lambda_{ij}\le 1/(2\beta\log\beta)$, whereas edges between distinct initial blocks satisfy $\lambda_{ij}\ge\underline\lambda_0/2$. The first $n-N-1$ edge additions therefore produce the connected components $\cP^{(0)}$. The remaining $N$ additions produce successively $\cP^{(1)},\ldots,\cP^{(N)}$, by the strict inequalities in Definition~\ref{def:SHCP}(ii). Indeed, \eqref{eq:initial-visible-preparation} and Definition~\ref{def:SHCP}(i) give
+\[
+\max_{i\in A}d(x_i(0),w_A)
+\le r_A+\frac{1}{\sqrt{\beta\log\beta}}
+\]
+for every non-root node $A$. For $0\le\ell\le N-2$, it follows that
+\[
+\lambda_{ij}
+\le\overline\lambda_\ell+\frac{2}{\sqrt{\beta\log\beta}}
+\qquad(i\in B_\ell,\ j\in C_\ell).
+\]
+If $D,E\in\cP^{(\ell)}$, $D\ne E$, and
+$\{D,E\}\ne\{B_\ell,C_\ell\}$, then for sufficiently large $\beta$
+\[
+\begin{aligned}
+\lambda_{ij}
+\ge\min\{\lambda_\ell',\underline\lambda_{\ell+1}\}
+-\frac{2}{\sqrt{\beta\log\beta}}>\overline\lambda_\ell+\frac{2}{\sqrt{\beta\log\beta}}
+\qquad(i\in D,\ j\in E).
+\end{aligned}
+\]
+Thus the next edge joins $B_\ell$ to $C_\ell$. At the last merger, only two components remain.
+
+Recording the two components joined by each of these last $N$ edges gives the binary merger tree in Theorem~\ref{thm:cascade}, for both \eqref{SA} and \eqref{USA}. Their cardinalities are the masses entering $c_\ell$, and hence the accelerated time increments in \eqref{eq:Tell}. 
+\par
+\end{remark}
+
+
+\begin{remark}[Energy versus empirical measure] \label{sec:two-resolutions}
+
+On $(T_\ell,T_{\ell+1})$, Theorem~\ref{thm:main} assigns to the energy the plateau $\mathsf E_\ell$ of the partition $\cP^{(\ell)}$, but to the empirical measure the limit $\mu_*^{(\ell+1)}$ corresponding to the next partition $\cP^{(\ell+1)}$.  This shift of index is explained by the following fact, which is established in the course of the proof.  Let $\nu_\ell^\beta$ denote the distance between two representatives of the active blocks $B_\ell$ and $C_\ell$, as in Proposition~\ref{prop:scalar-law}.  Then, uniformly on compact subsets of $(T_\ell,T_{\ell+1})$,
+\begin{equation}
+\label{eq:two-resolutions}
+\nu_\ell^\beta\longrightarrow0,
+\qquad
+\beta\bigl(1-\cos\nu_\ell^\beta\bigr)\longrightarrow+\infty .
+\end{equation}
+Let $K\subset(T_\ell,T_{\ell+1})$ be compact. By \eqref{eq:diam-e-kappa-v7}, for sufficiently large $\beta$,
+\[
+\sup_{t\in K}
+\max_{D\in\{B_\ell,C_\ell\}}
+\max_{i,j\in D}
+d(y_i^\beta(t),y_j^\beta(t))
+\le e^{-\kappa\beta}.
+\]
+Consequently,
+\[
+\begin{aligned}
+2\sum_{i\in B_\ell}\sum_{j\in C_\ell}
+e^{-\frac{\beta}{2}|y_i^\beta(t)-y_j^\beta(t)|^2}
+=
+2|B_\ell||C_\ell|
+e^{-\beta(1-\cos\nu_\ell^\beta(t))}(1+o(1))
+\longrightarrow0,
+\end{aligned}
+\]
+and $\nu_\ell^\beta(t)\longrightarrow0$, with all convergences uniform for $t\in K$.
+\par
+More precisely, integrating \eqref{eq:scalar-u-quant} from the time $s_\ell^\beta$ at which stage $\ell$ starts (see \eqref{eq:stage-angle-uniform-asymptotic} and \eqref{eq:ind-entry-time-v7}) we find that, uniformly on compact subsets of $(T_\ell,T_{\ell+1})$,
+\begin{equation}
+\label{eq:two-resolutions-rate}
+\nu_\ell^\beta(t)=\beta^{-c_\ell(t-T_\ell)+o(1)},
+\qquad
+\beta\bigl(1-\cos\nu_\ell^\beta(t)\bigr)=\beta^{1-2c_\ell(t-T_\ell)+o(1)} .
+\end{equation}
+Since $0<c_\ell(t-T_\ell)<\frac12$, both limits in \eqref{eq:two-resolutions} follow.  Otherwise said, at each intermediate time $T_\ell$, $1\le\ell\le N-1$, the energy records the merger of $B_{\ell-1}$ and $C_{\ell-1}$, which has just been completed, whereas the empirical measure records that of $B_\ell$ and $C_\ell$, whose positions come together immediately after $T_\ell$. 
+\end{remark}
+
+
+\begin{remark}
+There is a purely stationary way to infer the staircase values. With the usual minimization convention, on the compact space $(\Sph)^n$ the functionals $-\mathsf E_\beta$ $\Gamma$-converge to $-\mathsf E_\infty(X):=-n^{-2}\sum_{i,j\in[n]} \mathbf 1_{\{x_i=x_j\}}$. If the exact coincidence classes of $X$ are the blocks of a partition $\cP$ then we also have $\mathsf E_\infty(X)=n^{-2}\sum_{A\in\cP} |A|^2$. So when $\cP=\cP^{(\ell)}$, this limit is precisely the $\ell$-th value of the step function $\mathsf E_*$. This explains the heights of the plateaux in the staircase, but not the precise jump times nor the position of the trajectories upon a merger. In particular, we do not use the $\Gamma$-convergence of gradient flows of Sandier and Serfaty \cite{sandier2004gamma}, among other reasons because after the change of time, the new trajectories are no longer governed by a gradient-flow structure. 
+\end{remark}
+
+\subsection{Related work}
+\label{sec:related-math}
+
+\rwpar{Slow motion of gradient flows} A very close analogue to our result and setup is the slow motion of transition layers for the Allen--Cahn equation \cite{carr1989metastable,fusco1989slow,bronsard1990slowness}, where well-separated layers (positioned at zeroes of the initial condition) interact through exponentially small tails until two attracting fronts collide. There is now a mature theory of the entire evolution and cascade of collisions \cite{chen2004generation,bethuel2011slow,bethuel2017motion}, and the general coarsening picture is relatively clear \cite[Section~2]{pego2007lectures}. The analogy in our setting is that the concentrated objects are clusters of particles. After a merger, a new cluster carries the mass (number of particles) of its two children and takes part in later mergers. The mechanism of fast merger of nearby clusters and then slow movement of separated ones can be understood precisely with the abstract framework of Otto and Reznikoff \cite{otto2007slow}, originally developed for Allen-Cahn. We elaborate on this in Remark~\ref{rem:slow-manifold}.
+
+\rwpar{Clustering in self-attention dynamics}
+Several papers which appeared after the first version of this paper in October 2024, study the formation of clusters in long time. An updated account on the literature can be found in \cite{rigollet2026meanfield}.
+The two closest to our original version are \cite{bruno2025emergence, bruno2025multiscale}. (See also \cite{alcalde2025frankwolfe} for a discrete-time analysis.)
+
+In \cite{bruno2025emergence}, $\beta$ is fixed and the $n$ particles are initially i.i.d. uniform on the sphere, so that the empirical measure is a perturbation of order $n^{-1/2}$ of the uniform measure which is the unstable equilibrium of the mean-field equation. 
+The authors show that after a time of order $\log n$ this perturbation is dominated by its most unstable mode, whose index $k$ is determined by $\beta$ through the Fourier coefficients of the interaction kernel, and is of order $\sqrt\beta$ for large $\beta$. The solution then stays, for a further time of order $\log n$, at a fixed positive distance from the uniform measure and close to a $k$-periodic density. The metastability in \cite{bruno2025emergence} is thus of a different nature than ours, as it concerns the departure from the uniform measure at fixed $\beta$, on timescales logarithmic in $n$, whereas we consider a fixed number of particles, $\beta\to+\infty$, and timescales exponential in $\beta$.
+
+In \cite{bruno2025multiscale}, the parameter matrices $Q, K, V$ are general unlike all identity as here, and the authors let $n\to+\infty$ together with $\beta=\beta_n\to+\infty$ sufficiently slowly, and identify three timescales. 
+On a timescale of order one, the particles align with the dominant eigenspace of the matrix $VK^\top Q$. On a timescale of order $\beta$, the empirical measure evolves within this eigenspace according to a forward or backward heat equation, depending on whether $V$ is negative or positive definite, and the backward case leads to the formation of clusters. This has since been further quantified in \cite{alcalde2026concentration, agazzi2026quantitative}. On timescales of order $e^{c\beta}$, the clusters merge one pair at a time. For this last phase and for atomic initial data with equal weights, \cite[Proposition~3.11]{bruno2025multiscale} show that the closest pair of atoms moves along the geodesic joining them while the other atoms remain still, as long as the distance between the two atoms stays above a fixed positive threshold. This is the two-cluster motion of Section~\ref{sec:two-cluster-intuition} in arbitrary dimension, which was introduced in the first version of this paper for $d=2$, and it stops before the merger. By contrast, Theorem~\ref{thm:main} follows each merger to completion and describes all subsequent mergers.
+
+The qualitative convergence to a single cluster has also been probed in significantly broader cases, including for very general parameter matrices \cite{burger2025analysis, abella2025consensus, kuehn2026spectral,altafini2026multistability}, in the presence of perceptron blocks \cite{alvarez2026perceptrons}, multi-head attention \cite{massucco2026multihead}, and in the mean-field limit \cite{chen2025quantitative, geshkovski2026interpolation, lin2026sharp}.
+Extensions of these analyses to a natural diffusive variant of the equation are done in \cite{shalova2026stationary,balasubramanian2025stationary, peletier2027diffusion, gerber2025coarsening, mun2026noisy}, see also \cite{blumer2026asymptotic}. Masked (causal) attention changes both the long-time dynamics and the role of token position---see \cite{karagodin2024causal, duerinckx2026kinetic}. 
+
+A separate line of work justifies the passage from discrete layers to continuous dynamics when the matrices are random, as they usually are in practice. For weights resampled across layers and heads, \cite{koubbi2026homogenized} derive the deterministic or stochastic limit depending on the scaling, and identify regimes in which clustering is mitigated. The deterministic limit, in a simplified  regime of parameters, corresponds to the equation studied in this work. 
+See also \cite{agazzi2026stochastic, fedorov2026stochastic, gibson2026uniform} for further results in this vein. 
+
+
+\rwpar{Comparison with October 2024 version}The first version of this paper established that well-separated clusters concentrate in $O(\beta)$ time and then persist for $O(e^{c\beta})$ time. It also proved the entire cascade inductively for a modified dynamics on the circle, in which nearby particles are merged by hand (thus the equation being studied is modified). 
+
+The present proof resolves two difficulties to generalize the previous version. First, the hierarchical preparation of Definition~\ref{def:SHCP} prescribes the entire merger tree through spherical caps whose distances separate successive mergers. This orders the mergers rather than the particles, replacing the angular ordering used on the circle and supplying the separation needed after each merger. This also allows us to generalize the entire construction to $\mathbb{S}^{d-1}$.
+
+The second difficulty was to keep a cluster concentrated when another cluster approaches, which is why the equation was changed as to merge them by hand. The new point in Lemma~\ref{lem:block-contraction} is to compare the forces on two nearby particles, as explained in the introduction.
+\par
+
+
+
+
+\section{Preliminaries}
+\label{sec:geometric}
+
+\subsection{A continuity argument}
+
+The following lemma is used several times to estimate exit times.
+
+\begin{lemma}
+\label{lem:first-exit}
+Suppose $f:[a,b]\to\R$ continuous, let $q\in\R$, and assume $f(a)\le q$ and, for every $t\in[a,b)$ with $f(t)=q$, there exists $\delta>0$ such that $f\le q$ on $[t,t+\delta]$. Then $f\le q$ on $[a,b]$. The last assumption holds, in particular, if the upper right Dini derivative $D^+f(t):=\limsup_{h\downarrow0}(f(t+h)-f(t))/h$ is negative at every $t\in[a,b)$ with $f(t)=q$, and also if $f$ is non-increasing on a neighborhood of every such $t$.
+\end{lemma}
+
+\begin{proof}
+Let $t_*:=\sup\{t\in[a,b]:\ f\le q\text{ on }[a,t]\}$. By continuity, $f\le q$ on $[a,t_*]$. If $t_*<b$, then $f(t_*)=q$, since otherwise $f<q$ on a neighborhood of $t_*$ and $t_*$ would not be the supremum, and the assumption gives $f\le q$ on $[a,t_*+\delta]$, which again contradicts the definition of $t_*$. Hence $t_*=b$. If $D^+f(t)<0$ and $f(t)=q$, then $f(t+h)<q$ for all sufficiently small $h>0$, and the last assertion follows.
+\end{proof}
+
+\subsection{Block centers}
+
+If $A\subset[n]$ and the points $\{x_i:\ i\in A\}$ lie in a spherical cap of radius strictly less than $\pi/2$, define the Euclidean mean and normalized mean by
+\[
+\bar x_A:=\frac1{|A|}\sum_{i\in A} x_i,
+\qquad
+z_A:=\frac{\bar x_A}{|\bar x_A|}.
+\]
+The next lemma shows that a block of small diameter has a well-defined center. It is used whenever estimates on particles are replaced by estimates on blocks.
+
+\begin{lemma}
+\label{lem:tight-geometry}
+There exist $\varepsilon_0\in(0,1)$ and $C\ge1$, depending only on $n$, such that the following holds. Let $A\subset[n]$ be non-empty and assume
+$\diam\{x_i:\ i\in A\}\le \varepsilon\le \varepsilon_0$.
+Then $z_A$ is well-defined and, for every $i\in A$,
+\begin{equation}
+\label{eq:tight-geom-1}
+|x_i-z_A|\le C\varepsilon,
+\qquad
+1-\ip{x_i}{z_A}\le C\varepsilon^2,
+\qquad
+\bigl|\,|\bar x_A|-1\,\bigr|\le C\varepsilon^2.
+\end{equation}
+If $D\subset[n]$ is non-empty, $D\cap A=\varnothing$, and $\diam\{x_k:\ k\in D\}\le \varepsilon$, then for every $i\in A$ and $k\in D$,
+\begin{equation}
+\label{eq:tight-geom-2}
+\ip{x_i}{x_k}=\ip{z_A}{z_D}+O(\varepsilon),
+\qquad
+\proj{x_i}z_D=\proj{z_A}z_D+O(\varepsilon),
+\end{equation}
+where the constants in $O(\varepsilon)$ depend only on $n$.
+\end{lemma}
+
+\begin{proof}
+We fix $i_0\in A$. Since $d(x_i,x_{i_0})\le\varepsilon$ for every $i\in A$, we have
+$\ip{x_i}{x_{i_0}}\ge\cos\varepsilon\ge1-C\varepsilon^2$,
+whence
+\[
+\ip{\bar x_A}{x_{i_0}}=\frac1{|A|}\sum_{i\in A}\ip{x_i}{x_{i_0}}\ge 1-C\varepsilon^2.
+\]
+Therefore $|\bar x_A|\ge 1-C\varepsilon^2>0$ for $\varepsilon_0$ small enough, so $z_A$ is well-defined. Since
+\[
+|z_A-\bar x_A|=\big||\bar x_A|^{-1}-1\big|\,|\bar x_A|\le C\varepsilon^2,
+\]
+and $|x_i-\bar x_A|\le \frac1{|A|}\sum_{j\in A}|x_i-x_j|\le C\varepsilon$, we obtain $|x_i-z_A|\le C\varepsilon$. Then
+\[
+1-\ip{x_i}{z_A}=\frac12|x_i-z_A|^2\le C\varepsilon^2.
+\]
+This proves \eqref{eq:tight-geom-1}.
+
+For \eqref{eq:tight-geom-2}, use $\ip{x_i}{x_k}-\ip{z_A}{z_D}
+=\ip{x_i-z_A}{x_k}+\ip{z_A}{x_k-z_D},$
+and the first estimate. Likewise,
+\[
+\proj{x_i}z_D-\proj{z_A}z_D
+=-(x_i\ip{x_i}{z_D}-z_A\ip{z_A}{z_D})
+=O(\varepsilon).\qedhere
+\]
+\end{proof}
+
+
+\subsection{A cap-drift lemma}
+
+
+The next lemma shows that a block cannot leave its spherical cap during a stage unless the interactions with the exterior have enough time to accumulate. It is what keeps the inactive blocks inside the enlarged caps of Section~\ref{sec:margins} during the induction.
+
+\begin{lemma}
+\label{lem:cap-drift}
+Let $A\subset[n]$, $w\in\Sph$,
+$0\le r<r+\eta<\pi/2$, $I=[\tau_0,\tau_1]$, and
+\begin{equation}
+\label{eq:cap-initial-v7}
+x_i(\tau_0)\in S(w,r)\qquad(i\in A).
+\end{equation}
+Set
+\begin{equation}
+\label{eq:cap-exit-v7}
+\tau_{\rm ex}:=\tau_1\wedge
+\inf\{\tau\in[\tau_0,\tau_1]:
+\exists i\in A\text{ such that }x_i(\tau)\notin S(w,r+\eta)\}.
+\end{equation}
+Assume that there is $\sigma>0$ such that
+\begin{equation}
+\label{eq:cap-drift-separation-stopping}
+\dist\bigl(x_k(\tau),S(w,r+\eta)\bigr)\ge\sigma
+\qquad
+(\tau\in[\tau_0,\tau_{\rm ex}),\ k\notin A).
+\end{equation}
+Define
+\begin{equation*}
+\eta_A(\tau):=\min_{i\in A}\langle x_i(\tau),w\rangle .
+\end{equation*}
+Then, for both \eqref{USA} and \eqref{SA},
+\begin{equation}
+\label{eq:cap-drift-stopping-est}
+\eta_A(\tau)
+\ge
+\cos r-C(\tau-\tau_0)e^{-\beta(1-\cos\sigma)}
+\qquad(\tau\in[\tau_0,\tau_{\rm ex}]),
+\end{equation}
+where $C=C(n)$.  If
+\begin{equation}
+\label{eq:cap-no-exit-condition}
+C(\tau_1-\tau_0)e^{-\beta(1-\cos\sigma)}
+<\cos r-\cos(r+\eta),
+\end{equation}
+then $\tau_{\rm ex}=\tau_1$.
+\end{lemma}
+
+
+\begin{proof}
+For $\tau\in[\tau_0,\tau_{\rm ex})$, let
+$i_*(\tau)\in A$ satisfy $\eta_A(\tau)=\langle x_{i_*}(\tau),w\rangle$. At a.e. $\tau\in[\tau_0,\tau_{\rm ex})$,
+\begin{equation}
+\label{eq:eta-derivative-cap}
+\dot\eta_A(\tau)
+=\sum_{j=1}^n b_{i_*j}(\tau)
+\Bigl(\langle x_j(\tau),w\rangle
+      -\langle x_j(\tau),x_{i_*}(\tau)\rangle\langle x_{i_*}(\tau),w\rangle\Bigr),
+\end{equation}
+with
+\begin{align}
+b_{ij}(\tau)&=\frac1n e^{\beta(\langle x_i(\tau),x_j(\tau)\rangle-1)}
+&&\quad\eqref{USA},\notag\\
+b_{ij}(\tau)&=\frac{e^{\beta(\langle x_i(\tau),x_j(\tau)\rangle-1)}}
+{\sum_{m=1}^n e^{\beta(\langle x_i(\tau),x_m(\tau)\rangle-1)}}
+&&\quad\eqref{SA}.
+\label{eq:coeff-cap-v7}
+\end{align}
+For $j\in A$, using $\langle x_{i_*}(\tau),w\rangle\ge\cos(r+\eta)>0$,
+\begin{align}
+\langle x_j(\tau),w\rangle
+      -\langle x_j(\tau),x_{i_*}(\tau)\rangle\langle x_{i_*}(\tau),w\rangle
+&=\langle x_j(\tau),w\rangle-\langle x_{i_*}(\tau),w\rangle
+ \notag\\
+&\quad+\langle x_{i_*}(\tau),w\rangle
+(1-\langle x_j(\tau),x_{i_*}(\tau)\rangle)\notag\\
+&\ge0 .
+\label{eq:cap-internal-nonneg-v7}
+\end{align}
+For $j\notin A$, \eqref{eq:cap-drift-separation-stopping} gives
+\[
+\langle x_{i_*}(\tau),x_j(\tau)\rangle\le\cos\sigma,
+\qquad
+0\le b_{i_*j}(\tau)\le C e^{-\beta(1-\cos\sigma)}.
+\]
+Moreover
+\[
+\left|\langle x_j(\tau),w\rangle
+      -\langle x_j(\tau),x_{i_*}(\tau)\rangle\langle x_{i_*}(\tau),w\rangle\right|\le2 .
+\]
+Equations \eqref{eq:eta-derivative-cap}--\eqref{eq:cap-internal-nonneg-v7} yield
+\[
+\dot\eta_A(\tau)
+\ge -C e^{-\beta(1-\cos\sigma)}
+\qquad\text{for a.e. }\tau\in[\tau_0,\tau_{\rm ex}).
+\]
+Integrating and \eqref{eq:cap-initial-v7} give \eqref{eq:cap-drift-stopping-est}.  If \eqref{eq:cap-no-exit-condition} holds, then
+\[
+\eta_A(\tau_{\rm ex})>
+\cos r-(\cos r-
+\cos(r+\eta))=
+\cos(r+\eta).
+\]
+The definition \eqref{eq:cap-exit-v7} implies $\tau_{\rm ex}=\tau_1$.
+\end{proof}
+
+
+
+\subsection{Separation margins and cap enlargements}
+\label{sec:margins}
+
+Set
+\begin{equation*}
+    \gamma_{\rm tree}:=\frac18\min_{0\le m\le N-1}
+    \Big\{\underline\lambda_m-\overline\lambda_{m-1},\,
+          \lambda_m'-\overline\lambda_m\Big\}>0,
+\end{equation*}
+where $\overline\lambda_{-1}=0$.  Hence
+\begin{equation*}
+    \underline\lambda_m\ge \overline\lambda_{m-1}+8\gamma_{\rm tree},
+    \qquad
+    \lambda_m'\ge \overline\lambda_m+8\gamma_{\rm tree}.
+\end{equation*}
+Fix $M_*:=2N+5$. For $0\le M\le M_*$, the proof uses the cap $S(w_A,r_A+M\beta^{-\frac14})$ attached to each non-root node $A\subsetneq[n]$.
+For all sufficiently large $\beta$,
+\[
+r_A+M\beta^{-\frac14}<\frac{\pi}{2}
+\qquad(A\subsetneq[n]\text{ a node of the tree},\ 0\le M\le M_*).
+\]
+  Since the merger tree is finite and the map
+$(x,x')\mapsto 1-\cos d(x,x')$ is Lipschitz on $(\Sph)^2$, there is a constant $C_{\rm geo}$, depending only on the finitely many centers $w_A$ and radii $r_A$ in Definition~\ref{def:SHCP}, such that for every $M\le M_*$ and every stage $\ell$,
+\begin{equation}
+\label{eq:active-upper-enlarged}
+    \sup_{\substack{x\in S(w_{B_\ell},r_{B_\ell}+M\beta^{-\frac14})\\
+    y\in S(w_{C_\ell},r_{C_\ell}+M\beta^{-\frac14})}}
+    \big(1-\cos d(x,y)\big)
+    \le \overline\lambda_\ell+C_{\rm geo}\beta^{-\frac14}.
+\end{equation}
+If $A_\ell\subsetneq[n]$, then for every
+$D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$,
+\begin{equation*}
+    1-\cos \dist \left(S(w_{A_\ell},r_{A_\ell}+M\beta^{-\frac14}),
+    S(w_D,r_D+M\beta^{-\frac14})\right)
+    \ge \lambda_\ell'-C_{\rm geo}\beta^{-\frac14}.
+\end{equation*}
+If $D,E\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$ are distinct and $r_\ell(D,E)>\ell$ is the first future stage whose two children separate them, then
+\begin{equation*}
+    1-\cos \dist \left(S(w_D,r_D+M\beta^{-\frac14}),
+    S(w_E,r_E+M\beta^{-\frac14})\right)
+    \ge \underline\lambda_{r_\ell(D,E)}-C_{\rm geo}\beta^{-\frac14}.
+\end{equation*}
+Here
+\[
+    r_\ell(D,E):=\min\{r\ge \ell:
+    D\text{ and }E\text{ are contained in different children of }A_r\}.
+\]
+For $\beta$ sufficiently large, $C_{\rm geo}\beta^{-\frac14}\le \gamma_{\rm tree}$.  Consequently, on the enlarged caps actually used in the induction later on,
+\begin{align}
+\label{eq:enlarged-active-vs-outside}
+\sup_{\substack{x\in S(w_{B_\ell},r_{B_\ell}+M\beta^{-\frac14})\\
+y\in S(w_{C_\ell},r_{C_\ell}+M\beta^{-\frac14})}}
+\bigl(1-\cos d(x,y)\bigr)
+&\le \overline\lambda_\ell+\gamma_{\rm tree},\notag\\
+1-\cos\dist \left(S(w_{A_\ell},r_{A_\ell}+M\beta^{-\frac14}), S(w_D,r_D+M\beta^{-\frac14})\right)
+&\ge \lambda_\ell'-\gamma_{\rm tree}\notag\\
+&\ge \overline\lambda_\ell+7\gamma_{\rm tree}
+\end{align}
+for non-final stages and for every $D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$, and
+\begin{equation}
+\label{eq:enlarged-future-gap}
+1-\cos\dist\left(S(w_D,r_D+M\beta^{-\frac14}),S(w_E,r_E+M\beta^{-\frac14})\right)\ge
+\underline\lambda_{r_\ell(D,E)}-\gamma_{\rm tree}
+\ge \overline\lambda_\ell+7\gamma_{\rm tree}.
+\end{equation}
+Equations \eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap} are the estimates used below, and are uniform in $0\le M\le M_*$.
+
+
+\section{Stagewise dynamical estimates}
+\label{sec:stagewise}
+
+Throughout this section, any fixed time-shift is absorbed into the original-time trajectory $X_\beta$, so that $Y_\beta(t)=X_\beta(\tau_\beta(t))$. Both systems are autonomous, and the estimates apply to every such time shift.
+
+For $\ell\in\{0,\ldots,N-1\}$ set
+$B:=B_\ell$, $C=C_\ell$ and $A:=A_\ell=B_\ell\cup C_\ell$. Let $C_0$ be the constant in Lemma~\ref{lem:block-contraction}. The constant $C_{\rm diam}$ in \eqref{eq:diam-integrated-bound} can be chosen independently of $\kappa>4$. The estimate holds for all $\beta\ge\beta_0(\kappa)$, for some $\beta_0(\kappa)>0$.
+We choose $\kappa>\kappa_0$, where $\kappa_0$ is fixed so that
+\begin{equation}
+\label{eq:kappa0-requirements}
+\kappa_0>4,
+\qquad
+\kappa_0>3+\max_{0\le m\le N-1}(\overline\lambda_m+\gamma_{\rm tree}),
+\qquad
+\kappa_0>C_0C_{\rm diam}+3.
+\end{equation}
+
+\subsection{Contraction of blocks of small diameter}
+
+
+The next lemma is a quantitative contraction estimate for blocks of diameter bounded by $(\beta\log\beta)^{-1/2}$. 
+Together with the stability estimates below, it gives
+\[
+\max_{i,j\in D}d(x_i^\beta(\tau),x_j^\beta(\tau))
+\le e^{-\kappa\beta}
+\]
+for each already formed block $D$ during each plateau, and for a newly merged block after an additional interval of original time of length $C_*\beta$.
+
+
+\begin{lemma}
+\label{lem:block-contraction}
+There exist $c_0>0$, $C_0<\infty$, and $\beta_0$, depending only on $n$, such that the following assertions hold for $\beta\ge\beta_0$.  Let $I=[\tau_0,\tau_1]$, let $D\subset[n]$ be non-empty, and assume
+\begin{equation}
+\label{eq:block-small-assumption-v7}
+\max_{i,j\in D}d(x_i(\tau),x_j(\tau))\le\left(\frac{1}{\beta\log\beta}\right)^{\frac12}
+\qquad(\tau\in I).
+\end{equation}
+For $i,j\in D$, set $q_{ij}(\tau):=1-\langle x_i(\tau),x_j(\tau)\rangle$.
+Set also
+\begin{equation*}
+\mathscr L_D(\tau)
+:=\sum_{k\notin D}
+\sup_{a\in D}
+\left(1+\beta\sin^2d(x_a(\tau),x_k(\tau))\right)
+\exp\{-\beta(1-\cos d(x_a(\tau),x_k(\tau)))\}.
+\end{equation*}
+Then
+\begin{equation}
+\label{eq:qij-stability}
+\dot q_{ij}(\tau)
+\le
+\left(-c_0+C_0\mathscr L_D(\tau)\right)q_{ij}(\tau)
+\qquad\text{for a.e. }\tau\in I.
+\end{equation}
+Consequently,
+\begin{equation}
+\label{eq:qij-gronwall-v7}
+q_{ij}(\tau)
+\le q_{ij}(\tau_0)
+\exp\left(-c_0(\tau-\tau_0)+C_0\int_{\tau_0}^{\tau}\mathscr L_D(s)\,\mathrm{d}s\right).
+\end{equation}
+Let $b_*>0$, $\kappa>0$, and $C_*$ satisfy
+\begin{equation}
+\label{eq:Cstar-contract-v7}
+C_*>\frac{8\kappa}{c_0}.
+\end{equation}
+Assume
+\begin{equation}
+\label{eq:block-contract-assumptions-v7}
+\max_{i,j\in D}d(x_i(\tau_0),x_j(\tau_0))\le\left(\frac{1}{\beta\log\beta}\right)^{\frac12},
+\qquad
+1-\cos d(x_a(\tau),x_k(\tau))\ge b_*
+\end{equation}
+for $a\in D$, $k\notin D$, and for every
+$\tau\in[\tau_0,\tau_0+C_*\beta]$ at which
+\[
+\max_{i,j\in D}d(x_i(\tau),x_j(\tau))\le\left(\frac{1}{\beta\log\beta}\right)^{\frac12}.
+\]
+Then, for $\beta$ large enough,
+\begin{equation}
+\label{eq:block-contract-conclusion-v7}
+\max_{i,j\in D}d(x_i(\tau_0+C_*\beta),x_j(\tau_0+C_*\beta))
+\le e^{-2\kappa\beta}.
+\end{equation}
+\end{lemma}
+
+ 
+
+
+\begin{proof}
+Write $\varepsilon:=(\beta\log\beta)^{-1/2}$.  Fix an original time
+$\tau\in I$, and freeze the configuration at this time.  For
+$x\in\Sph$, set
+\[
+K_m(x):=e^{\beta(\langle x,x_m(\tau)\rangle-1)},
+\qquad
+Z(x):=\sum_{m=1}^n K_m(x),
+\]
+and define the potential
+\[
+\Phi_\tau(x):=
+\begin{cases}
+\displaystyle\frac1{n\beta}\sum_{m=1}^n K_m(x),&\eqref{USA},\\[2mm]
+\displaystyle\frac1\beta\log Z(x),&\eqref{SA}.
+\end{cases}
+\]
+The gradient is taken with the points $x_m(\tau)$ held fixed.  At a particle position it gives the actual velocity:
+\begin{equation}
+\label{eq:model-bij-v7}
+\dot x_p(\tau)=\nabla\Phi_\tau(x_p(\tau))
+=\sum_{q=1}^n b_{pq}(\tau)\proj{x_p(\tau)}x_q(\tau),
+\end{equation}
+where $b_{pq}$ is given by \eqref{eq:coeff-cap-v7}.
+
+Fix $i,j\in D$ with $\theta:=d(x_i(\tau),x_j(\tau))>0$, and let
+$\gamma:[0,\theta]\to\Sph$ be the unit-speed minimizing geodesic joining them.
+We first compare the values of $K_k$, for $k\notin D$, along this geodesic with their values at its endpoints.  For $k\notin D$, put
+$b_k(s):=1-\langle\gamma(s),x_k(\tau)\rangle$.
+Since $\gamma''=-\gamma$, we have $b_k''\le1$, and hence
+\[
+b_k(s)\ge
+\left(1-\frac{s}{\theta}\right)b_k(0)
++\frac{s}{\theta}b_k(\theta)-\frac{s(\theta-s)}2
+\ge\min\{b_k(0),b_k(\theta)\}-\frac{\theta^2}{8}.
+\]
+We choose an endpoint $a\in\{i,j\}$ at which this minimum is attained.
+The triangle inequality and the fact that sine is Lipschitz give
+\[
+\big|\sin d(\gamma(s),x_k(\tau))
+       -\sin d(x_a(\tau),x_k(\tau))\big|\le\theta.
+\]
+Using $\beta\theta^2\le\beta\varepsilon^2=1/\log\beta$, we obtain, uniformly in $s$,
+\begin{equation}
+\label{eq:kernel-geodesic-comparison}
+\begin{aligned}
+&\left(1+\beta\sin^2d(\gamma(s),x_k(\tau))\right)K_k(\gamma(s))\\
+&\qquad\le C\sup_{a\in D}
+\left(1+\beta\sin^2d(x_a(\tau),x_k(\tau))\right)K_k(x_a(\tau)).
+\end{aligned}
+\end{equation}
+Here and below the constants depend only on $n$.
+
+For $x$ on $\gamma$ and $m\in D$, \eqref{eq:block-small-assumption-v7} gives
+$d(x,x_m(\tau))\le2\varepsilon$.  Consequently, for sufficiently large $\beta$,
+\[
+K_m(x)\ge e^{-2\beta\varepsilon^2}\ge\frac12,
+\qquad
+\frac12\le Z(x)\le n.
+\]
+If $\xi\in\mathsf T_x\Sph$ is a unit vector and
+$a_m:=\langle x,x_m(\tau)\rangle$, then
+\[
+\beta\langle\xi,x_m(\tau)\rangle^2-a_m
+\le4\beta\varepsilon^2-\cos(2\varepsilon)
+\le-\frac12
+\qquad(m\in D).
+\]
+For \eqref{USA}, direct differentiation on the sphere gives
+\[
+\operatorname{Hess}\Phi_\tau(x)[\xi,\xi]
+=\frac1n\sum_{m=1}^n K_m(x)
+\left(\beta\langle\xi,x_m(\tau)\rangle^2-a_m\right).
+\]
+For \eqref{SA}, it gives
+\[
+\begin{aligned}
+\operatorname{Hess}\Phi_\tau(x)[\xi,\xi]
+&=\frac1{Z(x)}\sum_{m=1}^n K_m(x)
+\left(\beta\langle\xi,x_m(\tau)\rangle^2-a_m\right)\\
+&\quad-\frac{\beta}{Z(x)^2}
+\left(\sum_{m=1}^n K_m(x)\langle\xi,x_m(\tau)\rangle\right)^2.
+\end{aligned}
+\]
+The final term in the formula for \eqref{SA} satisfies
+\[
+-\frac{\beta}{Z(x)^2}
+\left(\sum_{m=1}^n K_m(x)\langle\xi,x_m(\tau)\rangle\right)^2\le0.
+\]
+Moreover,
+\[
+\begin{aligned}
+\frac1n\sum_{m\in D}K_m(x)
+\left(\beta\langle\xi,x_m(\tau)\rangle^2-a_m\right)
+&\le-\frac{|D|}{4n},\\
+\frac1{Z(x)}\sum_{m\in D}K_m(x)
+\left(\beta\langle\xi,x_m(\tau)\rangle^2-a_m\right)
+&\le-\frac{|D|}{4n}.
+\end{aligned}
+\]
+  For the remaining indices,
+\[
+\beta\langle\xi,x_{m}(\tau)\rangle^2-a_{m}
+\le1+\beta\sin^2d(x,x_m(\tau)).
+\]
+Together with \eqref{eq:kernel-geodesic-comparison} and the bounds on $Z$, this proves
+\begin{equation}
+\label{eq:frozen-hessian-contraction}
+\operatorname{Hess}\Phi_\tau(x)[\xi,\xi]
+\le-\frac1{4n}+C\mathscr L_D(\tau)
+\qquad(x\in\gamma,\ |\xi|=1).
+\end{equation}
+The first variation formula for distance and \eqref{eq:model-bij-v7} now imply
+\[
+\begin{aligned}
+\frac{\mathrm d}{\mathrm d\tau}d(x_i(\tau),x_j(\tau))&=\langle\nabla\Phi_\tau(\gamma(\theta)),\gamma'(\theta)\rangle\\
+ &\quad-\langle\nabla\Phi_\tau(\gamma(0)),\gamma'(0)\rangle\\
+&=\int_0^\theta
+\operatorname{Hess}\Phi_\tau(\gamma(s))[\gamma'(s),\gamma'(s)]\,\mathrm ds\\
+&\le\left(-\frac1{4n}+C\mathscr L_D(\tau)\right)\theta.
+\end{aligned}
+\]
+Since $q_{ij}(\tau)=1-\cos\theta$ and, for $0\le\theta\le1$, $1-\cos\theta\le\theta\sin\theta\le2(1-\cos\theta),$
+we conclude that
+\[
+\dot q_{ij}(\tau)\le
+\left(-\frac1{4n}+2C\mathscr L_D(\tau)\right)q_{ij}(\tau).
+\]
+If $x_i(\tau)=x_j(\tau)$, then $q_{ij}(\tau)=\dot q_{ij}(\tau)=0$, so the preceding inequality still holds. This proves \eqref{eq:qij-stability}, with
+$c_0=1/(4n)$ and a suitable $C_0$. Gr\"onwall's inequality yields
+\eqref{eq:qij-gronwall-v7}.
+
+For the final assertion, let
+\[
+Q(\tau):=\max_{i,j\in D}q_{ij}(\tau),
+\qquad q_\varepsilon:=1-\cos\varepsilon.
+\]
+For every $\tau\in[\tau_0,\tau_0+C_*\beta]$ such that $Q(\tau)\le q_\varepsilon$, the second condition in \eqref{eq:block-contract-assumptions-v7} gives
+\[
+\mathscr L_D(\tau)\le n(1+\beta)e^{-\beta b_*}.
+\]
+For all sufficiently large $\beta$,
+\[
+-c_0+C_0\mathscr L_D(\tau)\le-\frac{c_0}{2}
+\]
+whenever $\tau\in[\tau_0,\tau_0+C_*\beta]$ and $Q(\tau)\le q_\varepsilon$.
+In particular, if $Q(\tau)=q_\varepsilon$, then
+\[
+D^+Q(\tau)\le-\frac{c_0}{2}q_\varepsilon<0.
+\]
+Lemma~\ref{lem:first-exit} therefore gives
+\[
+Q(\tau)\le q_\varepsilon
+\qquad(\tau\in[\tau_0,\tau_0+C_*\beta]),
+\]
+including when $Q(\tau_0)=q_\varepsilon$.
+Thus
+\[
+Q(\tau_0+C_*\beta)
+\le q_\varepsilon e^{-\frac{c_0C_*\beta}{2}}
+\le\frac{\varepsilon^2}{2}e^{-\frac{c_0C_*\beta}{2}}.
+\]
+Using $u^2\le4(1-\cos u)$ for $0\le u\le1$, we obtain
+\[
+\max_{i,j\in D}d(x_i(\tau_0+C_*\beta),x_j(\tau_0+C_*\beta))^2
+\le2\varepsilon^2 e^{-\frac{c_0C_*\beta}{2}}
+\le e^{-4\kappa\beta}
+\]
+for sufficiently large $\beta$, because $c_0C_*/2>4\kappa$ by
+\eqref{eq:Cstar-contract-v7}.  This proves \eqref{eq:block-contract-conclusion-v7}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:post-merge-tightening}
+Let $0\le\ell\le N-2$, let $t_0$ be given, and set
+$\tau_0:=\tau_\beta(t_0)$ and $\mathcal Q:=\cP^{(\ell+1)}$.
+Suppose that every block of $\mathcal Q$ satisfies
+\[
+\max_{i,j\in D}d(y_i^\beta(t_0),y_j^\beta(t_0))
+\le\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}
+\qquad(D\in\mathcal Q).
+\]
+Assume that, for $0\le s\le C_*\beta$,
+\begin{equation}
+\label{eq:post-completion-separation-v7}
+1-\cos d(x_a(\tau_0+s),x_k(\tau_0+s))
+\ge\underline\lambda_{\ell+1}-\gamma_{\rm tree}
+\qquad(D\in\mathcal Q,\ a\in D,\ k\notin D).
+\end{equation}
+Then, for every $D\in\mathcal Q$ and every $\tau\in[\tau_0,\tau_0+C_*\beta]$,
+\[
+\max_{i,j\in D}d(x_i(\tau),x_j(\tau))
+\le\frac{1}{4\sqrt{\beta\log\beta}}.
+\]
+At the endpoint of this interval,
+\begin{equation}
+\label{eq:post-completion-diameter-v7}
+\max_{D\in\mathcal Q}\max_{i,j\in D}
+d(x_i(\tau_0+C_*\beta),x_j(\tau_0+C_*\beta))
+\le e^{-2\kappa\beta}.
+\end{equation}
+Moreover, if $t_1$ is defined by
+$\tau_\beta(t_1)=\tau_0+C_*\beta$, then
+\[
+t_1-t_0
+\le C\frac{\beta}{\log\beta}
+\exp\{-\beta(\underline\lambda_{\ell+1}-\gamma_{\rm tree})\}
+=o(1).
+\]
+\end{corollary}
+
+\begin{proof}
+Write $h_\beta=\frac14(\beta\log\beta)^{-1/2}$ and
+$b=\underline\lambda_{\ell+1}-\gamma_{\rm tree}>0$.
+At every $\tau\in[\tau_0,\tau_0+C_*\beta]$ such that
+\[
+\max_{D\in\mathcal Q}\max_{i,j\in D}d(x_i(\tau),x_j(\tau))\le h_\beta,
+\]
+\eqref{eq:post-completion-separation-v7} and Lemma~\ref{lem:block-contraction} give
+\[
+\mathscr L_D(\tau)\le C(1+\beta)e^{-\beta b},
+\qquad -c_0+C_0\mathscr L_D(\tau)\le-\frac{c_0}{2}
+\qquad(D\in\mathcal Q)
+\]
+for all sufficiently large $\beta$.  Consequently,
+\begin{equation}
+\label{eq:post-vartheta-stop-v7}
+q_{ij}(\tau)
+\le q_{ij}(\tau_0)e^{-\frac{c_0(\tau-\tau_0)}{2}}
+\le (1-\cos h_\beta)e^{-\frac{c_0(\tau-\tau_0)}{2}}
+\qquad(i,j\in D).
+\end{equation}
+If
+\[
+q_{ij}(\tau)=\max_{p,q\in D}q_{pq}(\tau)=1-\cos h_\beta,
+\]
+then \eqref{eq:qij-stability} gives
+\[
+\dot q_{ij}(\tau)\le-\frac{c_0}{2}(1-\cos h_\beta)<0.
+\]
+Lemma~\ref{lem:first-exit} therefore implies that
+\eqref{eq:post-vartheta-stop-v7} holds for every
+$\tau\in[\tau_0,\tau_0+C_*\beta]$, including when
+\[
+\max_{i,j\in D}d(x_i(\tau_0),x_j(\tau_0))=h_\beta.
+\]
+Set $\tau_*:=\tau_0+C_*\beta$. For every $D\in\mathcal Q$ and $i,j\in D$,
+\eqref{eq:post-vartheta-stop-v7} gives
+\[
+\begin{aligned}
+d(x_i(\tau_*),x_j(\tau_*))^2
+&\le4q_{ij}(\tau_*)\\
+&\le4(1-\cos h_\beta)e^{-\frac{c_0C_*}{2}\beta}\\
+&\le2h_\beta^2e^{-\frac{c_0C_*}{2}\beta}
+\le e^{-4\kappa\beta}
+\end{aligned}
+\]
+for sufficiently large $\beta$. Indeed, \eqref{eq:Cstar-contract-v7} implies
+$\frac{c_0C_*}{2}>4\kappa$, so
+\[
+2h_\beta^2e^{-\left(\frac{c_0C_*}{2}-4\kappa\right)\beta}\le1
+\]
+for sufficiently large $\beta$. Taking square roots proves
+\eqref{eq:post-completion-diameter-v7}.
+
+The minimum in \eqref{eq:clock} is taken only over pairs with $d(y_i^\beta(t),y_j^\beta(t))>h_\beta$. For $t\in[t_0,t_1]$, two particles in the same block satisfy $d(y_i^\beta(t),y_j^\beta(t))\le h_\beta$. Such pairs are therefore excluded from the minimum. Since $|\mathcal Q|\ge2$, there exist particles in distinct blocks. By \eqref{eq:post-completion-separation-v7}, every pair in distinct blocks satisfies $1-\cos d(y_i^\beta(t),y_j^\beta(t))\ge b>0$, and hence $d(y_i^\beta(t),y_j^\beta(t))>h_\beta$ for sufficiently large $\beta$. 
+Thus, for every $t\in[t_0,t_1]$,
+\[
+\{(i,j)\in[n]^2:d(y_i^\beta(t),y_j^\beta(t))>h_\beta\}
+\ne\varnothing,
+\]
+and  $e^{\beta(1-\langle y_i^\beta(t),y_j^\beta(t)\rangle)}
+\ge e^{\beta b}$ whenever $d(y_i^\beta(t),y_j^\beta(t))>h_\beta$.
+Thus, for almost every $t\in[t_0,t_1]$,
+\[
+\dot\tau_\beta(t)\ge\log\beta\,e^{\beta b}.
+\]
+Changing back to original time gives
+\[
+t_1-t_0
+=\int_{\tau_0}^{\tau_0+C_*\beta}
+\frac{\mathrm d\tau}{\dot\tau_\beta(t(\tau))}
+\le C_*\frac{\beta}{\log\beta}e^{-\beta b}.
+\qedhere
+\]
+\end{proof}
+
+
+\subsection{A scalar law for the active pair}
+
+
+For $\ell\in\{0,\ldots,N-1\}$, fix $i_\ell\in B_\ell$ and $j_\ell\in C_\ell$.
+\begin{proposition}
+\label{prop:scalar-law}
+Fix $\ell\in\{0,\ldots,N-1\}$, $0\le M\le M_*$, and an interval $I\subset[0,\infty)$ for the variable $t$ in $y^\beta(t)=x^\beta(\tau_\beta(t))$.  Assume first that
+\begin{equation}
+\label{eq:scalar-H1-v7}
+\max_{D\in\cP^{(\ell)}}\max_{a,b\in D}
+d(y_a^\beta(t),y_b^\beta(t))
+\le e^{-\kappa\beta}
+\qquad(t\in I).
+\end{equation}
+%
+Assume also that, for every $t\in I$,
+\begin{equation}
+\label{eq:scalar-H2-v7}
+y_{i}^\beta(t)\in S(w_D,r_D+M\beta^{-\frac14})
+\end{equation}
+for all $D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$ with $D\subsetneq[n]$, and all $i\in D$.  In addition, if $A_\ell\subsetneq[n]$, then
+\begin{equation}
+\label{eq:scalar-H3-v7}
+y_{i}^\beta(t)\in S(w_{A_\ell},r_{A_\ell}+M\beta^{-\frac14})
+\qquad(i\in A_\ell).
+\end{equation}
+Assume also that, for every $t\in I$,
+\begin{align}
+1-\rho_\ell^\beta(t)
+&\le \overline\lambda_\ell+2\gamma_{\rm tree},
+\label{eq:active-upper-assumption-v6}\\
+\nu_\ell^\beta(t)&:=\arccos\rho_\ell^\beta(t)\ge\left(\frac{\log\beta}{\beta}\right)^{\frac12},
+&
+\rho_\ell^\beta(t)&:=\langle y_{i_\ell}^\beta(t),y_{j_\ell}^\beta(t)\rangle .
+\label{eq:scalar-law-range}
+\end{align}
+Then, uniformly for $t\in I$, with $\tau=\tau_\beta(t)$,
+\begin{align}
+\dot\tau_\beta(t)
+&=\log\beta\,e^{\beta(1-\rho_\ell^\beta(t))}
+\bigl(1+\varepsilon_\tau^\beta(t)\bigr),
+\label{eq:clock-active-quant}\\
+|\varepsilon_\tau^\beta(t)|&\le C\beta^{-\frac13},
+\notag\\[1mm]
+\frac{\mathrm{d}}{\mathrm{d}\tau}
+\langle x_{i_\ell}^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle
+&=c_\ell\left(1-\langle x_{i_\ell}^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle^2\right)
+\notag\\
+&\quad{}\times
+e^{\beta(\langle x_{i_\ell}^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle-1)}
+\bigl(1+\varepsilon_\rho^\beta(\tau)\bigr),
+\label{eq:rho-original-quant}\\
+|\varepsilon_\rho^\beta(\tau)|&\le C\beta^{-\frac13},
+\notag\\[1mm]
+\frac{\mathrm{d}}{\mathrm{d}t}\rho_\ell^\beta(t)
+&=c_\ell(1-\rho_\ell^\beta(t)^2)\log\beta
+\bigl(1+O(\beta^{-\frac13})\bigr),
+\label{eq:scalar-rho-quant}\\[1mm]
+\frac{\mathrm{d}}{\mathrm{d}t}\log\tan\frac{\nu_\ell^\beta(t)}2
+&=-c_\ell\log\beta+O(\beta^{-\frac13}\log\beta).
+\label{eq:scalar-u-quant}
+\end{align}
+Here $C$ is independent of $\beta$ and $t$.
+\end{proposition}
+
+\begin{proof}
+We use the notations $B:=B_\ell$ (and similarly for other blocks), $i=i_\ell, j=j_\ell, \rho(t) = \rho_\ell^\beta(t), \nu(t) = \nu_\ell^\beta(t)$
+ for simplicity.
+Fix $t\in I$ and set $\tau=\tau_\beta(t)$.  Then
+$\rho(t)=\langle x_i^\beta(\tau),x_j^\beta(\tau)\rangle$.
+By \eqref{eq:scalar-law-range} and \eqref{eq:active-upper-assumption-v6},
+\begin{equation*}
+\sin^2\nu(t)\ge \frac12\frac{\log\beta}{\beta}
+\end{equation*}
+for sufficiently large $\beta$.  
+Here \eqref{eq:active-upper-assumption-v6} gives
+\[
+\nu(t)\le
+\arccos\bigl(1-\overline\lambda_\ell-2\gamma_{\rm tree}\bigr)<\pi
+\qquad(t\in I),
+\]
+and the right-hand side is independent of $t$ and $\beta$.
+Moreover, by \eqref{eq:active-upper-assumption-v6},
+\begin{equation}
+\label{eq:active-scale-lower-quant}
+(1-\rho(t)^2)e^{\beta(\rho(t)-1)}
+\ge c\frac{\log\beta}{\beta}
+\exp\{-\beta(\overline\lambda_\ell+2\gamma_{\rm tree})\}.
+\end{equation}
+Equation \eqref{eq:model-bij-v7} gives
+\begin{align}
+\frac{\mathrm{d}}{\mathrm{d}\tau}
+\langle x_i^\beta(\tau),x_j^\beta(\tau)\rangle
+&=\sum_{k=1}^n b_{ik}(\tau)
+\left(\langle x_{k}^\beta(\tau),x_{j}^\beta(\tau)\rangle-\rho(t)\langle x_{k}^\beta(\tau),x_{i}^\beta(\tau)\rangle\right)\notag\\
+&\quad+
+\sum_{k=1}^n b_{jk}(\tau)
+\left(\langle x_{k}^\beta(\tau),x_{i}^\beta(\tau)\rangle-\rho(t)\langle x_{k}^\beta(\tau),x_{j}^\beta(\tau)\rangle\right).
+\label{eq:rho-active-raw-v6}
+\end{align}
+For $k\in C$, \eqref{eq:scalar-H1-v7} implies
+\begin{align}
+\langle x_{k}^\beta(\tau),x_{j}^\beta(\tau)\rangle&=1+O(e^{-2\kappa\beta}),
+\notag\\
+\langle x_{k}^\beta(\tau),x_{i}^\beta(\tau)\rangle&=\rho(t)+O(e^{-\kappa\beta}),
+\notag\\
+\langle x_{k}^\beta(\tau),x_{j}^\beta(\tau)\rangle-\rho(t)\langle x_{k}^\beta(\tau),x_{i}^\beta(\tau)\rangle
+&=(1-\rho(t)^2)+O(e^{-\kappa\beta}).
+\label{eq:active-bracket-C}
+\end{align}
+For \eqref{USA},
+\begin{equation*}
+b_{ik}(\tau)=n^{-1}e^{\beta(\rho(t)-1)}(1+O(\beta e^{-\kappa\beta})) .
+\end{equation*}
+For \eqref{SA}, $\nu(t)\ge\left(\frac{\log\beta}{\beta}\right)^{\frac12}$ yields $e^{\beta(\rho(t)-1)}\le C\beta^{-\frac12}\le \beta^{-\frac13}$,
+and
+\begin{align}
+Z_i^\beta(\tau)&:=\sum_{m=1}^n e^{\beta(\langle x_i^\beta(\tau),x_m^\beta(\tau)\rangle-1)}\notag\\
+&=|B|(1+O(\beta^{-\frac13})),\notag\\
+b_{ik}(\tau)&=|B|^{-1}e^{\beta(\rho(t)-1)}(1+O(\beta^{-\frac13})) .
+\label{eq:SA-denominator-B}
+\end{align}
+Equations \eqref{eq:active-bracket-C}--\eqref{eq:SA-denominator-B} give
+\begin{equation*}
+\begin{aligned}
+&\sum_{k\in C} b_{ik}(\tau)
+\left(\langle x_k^\beta(\tau),x_j^\beta(\tau)\rangle
+ -\rho(t)\langle x_k^\beta(\tau),x_i^\beta(\tau)\rangle\right)
+\\
+&\qquad =
+\begin{cases}
+\displaystyle {|C|}n^{-1}(1-\rho(t)^2)e^{\beta(\rho(t)-1)}
+(1+O(\beta^{-\frac13})),&\eqref{USA},\\[2mm]
+\displaystyle {|C|}|B|^{-1}(1-\rho(t)^2)e^{\beta(\rho(t)-1)}
+(1+O(\beta^{-\frac13})),&\eqref{SA}.
+\end{cases}
+\end{aligned}
+\end{equation*}
+Similarly,
+\begin{equation*}
+\begin{aligned}
+&\sum_{k\in B} b_{jk}(\tau)
+\left(\langle x_k^\beta(\tau),x_i^\beta(\tau)\rangle
+ -\rho(t)\langle x_k^\beta(\tau),x_j^\beta(\tau)\rangle\right)
+\\
+&\qquad =
+\begin{cases}
+\displaystyle {|B|}n^{-1}(1-\rho(t)^2)e^{\beta(\rho(t)-1)}
+(1+O(\beta^{-\frac13})),&\eqref{USA},\\[2mm]
+\displaystyle {|B|}|C|^{-1}(1-\rho(t)^2)e^{\beta(\rho(t)-1)}
+(1+O(\beta^{-\frac13})),&\eqref{SA}.
+\end{cases}
+\end{aligned}
+\end{equation*}
+For $k\in B$, the bracket in the first sum of \eqref{eq:rho-active-raw-v6} satisfies
+\[
+\begin{aligned}
+&\left|\langle x_k^\beta(\tau),x_j^\beta(\tau)\rangle
+ -\rho(t)\langle x_k^\beta(\tau),x_i^\beta(\tau)\rangle\right|\\
+&\qquad=\left|\left\langle x_k^\beta(\tau)-x_i^\beta(\tau),
+ x_j^\beta(\tau)-\rho(t)x_i^\beta(\tau)\right\rangle\right|\\
+&\qquad\le d(x_k^\beta(\tau),x_i^\beta(\tau))
+ \le e^{-\kappa\beta},
+\end{aligned}
+\]
+where we used \eqref{eq:scalar-H1-v7} and
+$\left|x_j^\beta(\tau)-\rho(t)x_i^\beta(\tau)\right|
+=\sqrt{1-\rho(t)^2}\le1$.
+The same bound holds for $k\in C$ in the second sum.
+Since $b_{pk}(\tau)\ge0$ and
+$\sum_{k=1}^n b_{pk}(\tau)\le1$, we obtain
+\[
+\begin{aligned}
+\Bigg|&
+\sum_{k\in B}b_{ik}(\tau)
+\bigl(\langle x_k^\beta(\tau),x_j^\beta(\tau)\rangle
+-\rho(t)\langle x_k^\beta(\tau),x_i^\beta(\tau)\rangle\bigr)\\
+&+\sum_{k\in C}b_{jk}(\tau)
+\bigl(\langle x_k^\beta(\tau),x_i^\beta(\tau)\rangle
+-\rho(t)\langle x_k^\beta(\tau),x_j^\beta(\tau)\rangle\bigr)
+\Bigg|
+\le 2e^{-\kappa\beta}
+\qquad(t\in I).
+\end{aligned}
+\]
+ From \eqref{eq:active-scale-lower-quant} and \eqref{eq:kappa0-requirements},
+\begin{equation*}
+\frac{e^{-\kappa\beta}}{(1-\rho(t)^2)e^{\beta(\rho(t)-1)}}
+\le C\frac{\beta}{\log\beta}
+\exp\{-\beta(\kappa-\overline\lambda_\ell-2\gamma_{\rm tree})\}
+=O(\beta^{-\frac13}).
+\end{equation*}
+If $A\subsetneq[n]$, \eqref{eq:scalar-H2-v7}--\eqref{eq:scalar-H3-v7} and \eqref{eq:enlarged-active-vs-outside} give
+\begin{equation*}
+0\le b_{pk}(\tau)
+\le C\exp\{-\beta(\overline\lambda_\ell+7\gamma_{\rm tree})\}
+\end{equation*}
+for $p\in A$, $k\notin A$.  Therefore, using \eqref{eq:active-scale-lower-quant},
+\begin{equation}
+\label{eq:exterior-remainder-v7}
+\frac{\sum_{p\in\{i,j\}}\sum_{k\notin A}b_{pk}(\tau)}
+{(1-\rho(t)^2)e^{\beta(\rho(t)-1)}}
+\le C\frac{\beta}{\log\beta}e^{-5\gamma_{\rm tree}\beta}
+=O(\beta^{-\frac13}).
+\end{equation}
+For $A=[n]$, the left-hand side of \eqref{eq:exterior-remainder-v7} is $0$.  Equations \eqref{eq:rho-active-raw-v6}--\eqref{eq:exterior-remainder-v7} imply \eqref{eq:rho-original-quant}.
+
+By \eqref{eq:scalar-H1-v7}, for every $p\in B$ and $q\in C$,
+\[
+d(y_p^\beta(t),y_q^\beta(t))
+\ge \nu(t)-2e^{-\kappa\beta}
+\ge \left(\frac{\log\beta}{\beta}\right)^{\frac12}
+     -2e^{-\kappa\beta}
+> \frac{1}{4\sqrt{\beta\log\beta}}
+\]
+for sufficiently large $\beta$. Thus these pairs satisfy the
+distance condition in \eqref{eq:clock}.
+  By \eqref{eq:scalar-H1-v7},
+\begin{equation}
+\label{eq:active-pair-clock-v7}
+1-\langle y_{p}^\beta(t),y_{q}^\beta(t)\rangle
+=1-\rho(t)+O(e^{-\kappa\beta})
+\qquad(p\in B,\ q\in C).
+\end{equation}
+Let $p,q\in[n]$ satisfy
+\[
+d(y_p^\beta(t),y_q^\beta(t))
+>\frac{1}{4\sqrt{\beta\log\beta}},
+\qquad
+(p,q)\notin(B\times C)\cup(C\times B).
+\]
+For every $D\in\cP^{(\ell)}$, \eqref{eq:scalar-H1-v7} gives
+\[
+\max_{a,b\in D}d(y_a^\beta(t),y_b^\beta(t))
+\le e^{-\kappa\beta}
+<\frac{1}{4\sqrt{\beta\log\beta}}
+\]
+for sufficiently large $\beta$.
+Consequently, $p\in D$ and $q\in E$ for some
+$D,E\in\cP^{(\ell)}$ satisfying
+$D\ne E$ and $\{D,E\}\ne\{B,C\}$.
+  The assumptions \eqref{eq:scalar-H2-v7}--\eqref{eq:scalar-H3-v7} and \eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap} give
+\begin{equation*}
+1-\langle y_p^\beta(t),y_q^\beta(t)\rangle
+\ge \overline\lambda_\ell+7\gamma_{\rm tree}.
+\end{equation*}
+By \eqref{eq:active-upper-assumption-v6},
+\[
+1-\langle y_p^\beta(t),y_q^\beta(t)\rangle
+\ge \overline\lambda_\ell+7\gamma_{\rm tree}
+>1-\rho(t).
+\]
+Since $(i,j)$ satisfies the distance condition in
+\eqref{eq:clock}, the pair $(p,q)$ cannot attain its minimum.
+  Hence \eqref{eq:clock-active-quant} follows from \eqref{eq:active-pair-clock-v7}.  Multiplying \eqref{eq:rho-original-quant} and \eqref{eq:clock-active-quant} gives \eqref{eq:scalar-rho-quant}.  Finally,
+\begin{equation*}
+\frac{\mathrm{d}}{\mathrm{d}t}\log\tan\frac{\nu(t)}2
+=\frac1{\sin\nu(t)}\dot\nu(t)
+=-\frac{\dot\rho(t)}{\sin^2\nu(t)}
+=-c_\ell\log\beta(1+O(\beta^{-\frac13})),
+\end{equation*}
+which is \eqref{eq:scalar-u-quant}.
+\end{proof}
+
+
+
+\begin{corollary}
+\label{cor:timing}
+Fix $0\le M\le M_*$, and let $s_\ell^\beta$ be such that
+\begin{align}
+&\max_{D\in\cP^{(\ell)}}\max_{a,b\in D}
+ d(y_{a}^\beta(s_\ell^\beta),y_{b}^\beta(s_\ell^\beta))
+ \le e^{-2\kappa\beta},
+\notag\\
+&y_{i}^\beta(s_\ell^\beta)\in S(w_D,r_D+M\beta^{-\frac14})
+\quad(D\in\cP^{(\ell)},\ D\subsetneq[n],
+\ i\in D).
+\label{eq:timing-entry-caps-v7}
+\end{align}
+Assume that \eqref{eq:scalar-H1-v7}--\eqref{eq:scalar-law-range} hold on
+$[s_\ell^\beta,t_\ell^{\beta,1}]$, where
+\begin{equation*}
+t_\ell^{\beta,1}:=
+\inf\left\{t\ge s_\ell^\beta:\nu_\ell^\beta(t)=\left(\frac{\log\beta}{\beta}\right)^{\frac12}\right\}.
+\end{equation*}
+Then
+\begin{equation}
+\label{eq:t-one}
+t_\ell^{\beta,1}-s_\ell^\beta
+=\frac1{2c_\ell}+O \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+Define
+\begin{equation*}
+t_\ell^{\beta,2}:=
+\inf\left\{t\ge t_\ell^{\beta,1}:
+\max_{i,j\in A_\ell}d(y_i^\beta(t),y_j^\beta(t))
+\le\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}
+\right\}.
+\end{equation*}
+Let $t_*\in[t_\ell^{\beta,1},t_\ell^{\beta,2}]$ and assume that
+\eqref{eq:scalar-H1-v7}, \eqref{eq:scalar-H2-v7}, and
+\eqref{eq:scalar-H3-v7} hold for every
+$t\in[t_\ell^{\beta,1},t_*)$.  Then, uniformly over all such $t_*$,
+\begin{equation}
+\label{eq:terminal-time-bound-v7}
+t_*-t_\ell^{\beta,1}
+=O \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+If \eqref{eq:scalar-H1-v7}, \eqref{eq:scalar-H2-v7}, and
+\eqref{eq:scalar-H3-v7} hold for every
+$t\in[t_\ell^{\beta,1},t_\ell^{\beta,2})$, then
+\begin{equation}
+\label{eq:t-two}
+t_\ell^{\beta,2}-t_\ell^{\beta,1}
+=O \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Set $\nu(t):=\nu_\ell^\beta(t)$.
+For the first part let $v(t):=\log\tan\frac{\nu(t)}2$.
+By \eqref{eq:scalar-u-quant},
+\begin{equation}
+\label{eq:u-derivative-timing}
+\dot v(t)=-c_\ell\log\beta+O(\beta^{-\frac13}\log\beta)
+\end{equation}
+on $[s_\ell^\beta,t_\ell^{\beta,1}]$.  From \eqref{eq:timing-entry-caps-v7},
+\begin{equation*}
+0<\underline\delta_\ell+O(\beta^{-\frac14})
+\le\nu(s_\ell^\beta)
+\le\overline\delta_\ell+O(\beta^{-\frac14})<\pi .
+\end{equation*}
+Thus $v(s_\ell^\beta)=O(1)$.  Moreover,
+\begin{equation*}
+-v(t_\ell^{\beta,1})
+=-\log\tan\frac{\left(\frac{\log\beta}{\beta}\right)^{\frac12}}{2}
+=\frac12\log\beta+O(\log\log\beta).
+\end{equation*}
+For large $\beta$, \eqref{eq:u-derivative-timing} gives
+$\dot v(t)\le-(c_\ell/2)\log\beta$.  For $t\in[s_\ell^\beta,t_\ell^{\beta,1})$, the definition of $t_\ell^{\beta,1}$ gives $\nu(t)>(\log\beta/\beta)^{1/2}$, that is, $v(t)>v(t_\ell^{\beta,1})$.  Integrating the inequality $\dot v(t)\le-(c_\ell/2)\log\beta$ from $s_\ell^\beta$ first shows that $t_\ell^{\beta,1}$ is finite and that $t_\ell^{\beta,1}-s_\ell^\beta=O(1)$.  By \eqref{eq:u-derivative-timing},
+\[
+\begin{aligned}
+\left|\int_{s_\ell^\beta}^{t_\ell^{\beta,1}}
+\bigl(\dot v(t)+c_\ell\log\beta\bigr)\,\mathrm dt\right|
+&\le C\beta^{-\frac{1}{3}}\log\beta\,
+\bigl(t_\ell^{\beta,1}-s_\ell^\beta\bigr)\\
+&\le C'\beta^{-\frac{1}{3}}\log\beta,
+\end{aligned}
+\]
+where the last inequality uses the bound
+$t_\ell^{\beta,1}-s_\ell^\beta=O(1)$ just proved. Integrating \eqref{eq:u-derivative-timing} now gives
+\begin{align*}
+ c_\ell(t_\ell^{\beta,1}-s_\ell^\beta)\log\beta
+&=v(s_\ell^\beta)-v(t_\ell^{\beta,1})
+  +O(\beta^{-\frac13}\log\beta)
+\\
+&=\frac12\log\beta+O(\log\log\beta),
+\end{align*}
+which proves \eqref{eq:t-one}.
+
+Fix $t_*\in[t_\ell^{\beta,1},t_\ell^{\beta,2}]$ and assume that
+\eqref{eq:scalar-H1-v7}, \eqref{eq:scalar-H2-v7}, and
+\eqref{eq:scalar-H3-v7} hold for every $t\in[t_\ell^{\beta,1},t_*)$.
+Let
+\begin{equation*}
+\widehat t:=t_*\wedge
+\inf\left\{t\ge t_\ell^{\beta,1}:
+\nu(t)>\left(\frac{\log\beta}{\beta}\right)^{\frac12}\right\}.
+\end{equation*}
+If $t_*=t_\ell^{\beta,1}$, the claimed bound is immediate.
+Otherwise, set $\tau_1:=\tau_\beta(t_\ell^{\beta,1})$ and
+\[
+\phi(\tau):=
+\arccos\langle x_{i_\ell}^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle.
+\]
+Then
+\[
+\phi(\tau_1)=\left(\frac{\log\beta}{\beta}\right)^{\frac12}
+\in(0,\pi),
+\qquad
+\phi'(\tau_1)<0
+\]
+by \eqref{eq:rho-original-quant}.
+The function $\phi$ is $C^1$ near $\tau_1$.
+By continuity of $\phi'$ and strict monotonicity of $\tau_\beta$,
+there exists $\delta_\beta\in(0,t_*-t_\ell^{\beta,1})$ such that
+\[
+\nu(t)<\left(\frac{\log\beta}{\beta}\right)^{\frac12}
+\qquad
+(t\in(t_\ell^{\beta,1},t_\ell^{\beta,1}+\delta_\beta]).
+\]
+Hence $\widehat t>t_\ell^{\beta,1}$.
+
+For $t\in[t_\ell^{\beta,1},\widehat t)$, the upper bound
+$\nu(t)\le\left(\frac{\log\beta}{\beta}\right)^{\frac12}$
+holds by definition of $\widehat t$.  If also
+$t<t_\ell^{\beta,2}$, then
+\[
+\max_{p,q\in A_\ell}d(y_p^\beta(t),y_q^\beta(t))
+>\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}.
+\]
+For $D\in\{B_\ell,C_\ell\}$, \eqref{eq:scalar-H1-v7} gives
+\[
+\max_{p,q\in D}d(y_p^\beta(t),y_q^\beta(t))
+\le e^{-\kappa\beta}
+<\frac{1}{4\sqrt{\beta\log\beta}}
+\]
+for sufficiently large $\beta$.
+The preceding strict inequality for the maximum over $A_\ell$
+therefore implies that there exist $p\in B_\ell$ and $q\in C_\ell$
+such that
+\[
+d(y_p^\beta(t),y_q^\beta(t))
+>\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}.
+\]
+The bound \eqref{eq:scalar-H1-v7}, applied with
+$D=B_\ell$ and $D=C_\ell$, and the triangle inequality give
+\[
+\nu(t)=d(y_{i_\ell}^\beta(t),y_{j_\ell}^\beta(t))
+\ge d(y_p^\beta(t),y_q^\beta(t))-2e^{-\kappa\beta}.
+\]
+Thus
+\begin{equation}
+\label{eq:terminal-nu-window-v7}
+\frac18\left(\frac{1}{\beta\log\beta}\right)^{\frac12}
+\le
+\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}
+-2e^{-\kappa\beta}
+\le \nu(t)\le \left(\frac{\log\beta}{\beta}\right)^{\frac12}
+\qquad(t\in[t_\ell^{\beta,1},\widehat t)).
+\end{equation}
+Consequently,
+\begin{equation}
+\label{eq:terminal-active-scale-lower-v7}
+\sin^2\nu(t)\,e^{-\beta(1-\cos\nu(t))}
+\ge \frac{c}{\beta^{\frac{3}{2}}\log\beta}
+\qquad(t\in[t_\ell^{\beta,1},\widehat t)).
+\end{equation}
+Indeed, for sufficiently large $\beta$,
+\[
+\sin u\ge\frac{u}{2},
+\qquad
+1-\cos u\le\frac{u^2}{2}
+\qquad
+\left(0\le u\le
+\left(\frac{\log\beta}{\beta}\right)^{\frac12}\right).
+\]
+In the estimates below, $\tau=\tau_\beta(t)$ and
+$t\in[t_\ell^{\beta,1},\widehat t)$.
+If $A_\ell\subsetneq[n]$, then \eqref{eq:scalar-H2-v7}--\eqref{eq:scalar-H3-v7} and \eqref{eq:enlarged-active-vs-outside} give
+\begin{equation*}
+0\le b_{pk}(\tau)
+\le C\exp\{-\beta(\overline\lambda_\ell+7\gamma_{\rm tree})\}
+\qquad(p\in A_\ell,
+\ k\notin A_\ell),
+\end{equation*}
+while for $A_\ell=[n]$ the set $[n]\setminus A_\ell$ is empty, so
+$\sum_{k\notin A_\ell}b_{pk}(\tau)=0$.  Hence, by \eqref{eq:terminal-active-scale-lower-v7},
+\begin{equation}
+\label{eq:terminal-exterior-remainder-v7}
+\frac{\sum_{p\in\{i_\ell,j_\ell\}}\sum_{k\notin A_\ell} b_{pk}(\tau)}
+{\sin^2\nu(t)\,e^{-\beta(1-\cos\nu(t))}}
+\le C\beta^{\frac{3}{2}}\log\beta\,
+ e^{-\beta(\overline\lambda_\ell+7\gamma_{\rm tree})}
+=o(1),
+\end{equation}
+{uniformly.
+
+Set
+\[
+H_\beta(t):=\sin^2\nu(t)e^{-\beta(1-\cos\nu(t))}
+\]
+and, with $\tau=\tau_\beta(t)$, write
+\[
+\begin{aligned}
+U_k(t)&:=b_{i_\ell k}(\tau)
+\bigl(\langle x_k^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle
+-\cos\nu(t)\langle x_k^\beta(\tau),x_{i_\ell}^\beta(\tau)\rangle\bigr),\\
+V_k(t)&:=b_{j_\ell k}(\tau)
+\bigl(\langle x_k^\beta(\tau),x_{i_\ell}^\beta(\tau)\rangle
+-\cos\nu(t)\langle x_k^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle\bigr).
+\end{aligned}
+\]
+There exist constants $c,C>0$, independent of $t$ and $\beta$,
+such that, for sufficiently large $\beta$,
+\[
+\begin{aligned}
+cH_\beta(t)&\le U_k(t)\le CH_\beta(t)
+&& (k\in C_\ell),\\
+cH_\beta(t)&\le V_k(t)\le CH_\beta(t)
+&& (k\in B_\ell).
+\end{aligned}
+\]
+}
+Indeed, for $k\in C_\ell$,
+\[
+\langle x_k^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle
+-\cos\nu(t)\langle x_k^\beta(\tau),x_{i_\ell}^\beta(\tau)\rangle
+=\sin^2\nu(t)+O(e^{-\kappa\beta}),
+\]
+and the analogous estimate holds for $k\in B_\ell$ in the second sum.  In \eqref{USA},
+\begin{align*}
+b_{i_\ell k}(\tau)
+&=n^{-1}e^{-\beta(1-\cos\nu(t))}(1+o(1))
+\qquad(k\in C_\ell),\\
+b_{j_\ell k}(\tau)
+&=n^{-1}e^{-\beta(1-\cos\nu(t))}(1+o(1))
+\qquad(k\in B_\ell).
+\end{align*}
+For \eqref{SA}, define
+\[
+Z_p^\beta(\tau):=
+\sum_{m=1}^n
+e^{\beta(\langle x_p^\beta(\tau),x_m^\beta(\tau)\rangle-1)}.
+\]
+Then $1\le Z_p^\beta(\tau)\le n$, and
+\[
+b_{pk}(\tau)
+=\frac{e^{-\beta(1-\cos\nu(t))}}{Z_p^\beta(\tau)}
+(1+o(1))
+\]
+for $(p,k)\in(B_\ell\times C_\ell)\cup(C_\ell\times B_\ell)$.
+Moreover, \eqref{eq:scalar-H1-v7} and
+\eqref{eq:terminal-active-scale-lower-v7} give
+\[
+\left|\sum_{k\in B_\ell}U_k(t)+
+\sum_{k\in C_\ell}V_k(t)\right|
+\le Ce^{-\kappa\beta}=o(H_\beta(t)).
+\]
+By \eqref{eq:terminal-exterior-remainder-v7},
+\[
+\left|\sum_{k\notin A_\ell}\bigl(U_k(t)+V_k(t)\bigr)\right|
+\le 2\sum_{p\in\{i_\ell,j_\ell\}}\sum_{k\notin A_\ell}b_{pk}(\tau)
+=o(H_\beta(t)).
+\]
+All these estimates are uniform for
+$t\in[t_\ell^{\beta,1},\widehat t)$.
+Therefore
+\begin{equation}
+\label{eq:terminal-rho-original-v7}
+c_1\sin^2\nu(t)e^{-\beta(1-\cos\nu(t))}
+\le
+\frac{\mathrm d}{\mathrm d\tau}
+\langle x_{i_\ell}^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle
+\le
+C_1\sin^2\nu(t)e^{-\beta(1-\cos\nu(t))}.
+\end{equation}
+Equivalently,
+\begin{equation}
+\label{eq:terminal-nu-original-v7}
+\begin{aligned}
+-C_1e^{-\beta(1-\cos\nu(t))}\sin\nu(t)
+&\le
+\frac{\mathrm d}{\mathrm d\tau}
+\arccos\langle x_{i_\ell}^\beta(\tau),x_{j_\ell}^\beta(\tau)\rangle
+\\
+&\le
+-c_1e^{-\beta(1-\cos\nu(t))}\sin\nu(t).
+\end{aligned}
+\end{equation}
+Since $\tau_\beta$ is strictly increasing,
+\eqref{eq:terminal-nu-original-v7} gives
+\[
+\nu(t_2)<\nu(t_1)
+\qquad
+(t_\ell^{\beta,1}\le t_1<t_2<\widehat t).
+\]
+ If $\widehat t<t_*$, we choose $t_0\in(t_\ell^{\beta,1},\widehat t)$. Continuity gives $\nu(\widehat t)\le\nu(t_0)<(\log\beta/\beta)^{1/2}$, contradicting the definition of $\widehat t$. Therefore $\widehat t=t_*$.
+
+For every $t\in[t_\ell^{\beta,1},t_*)$, the definition of
+$t_\ell^{\beta,2}$ and \eqref{eq:scalar-H1-v7} give
+\[
+\max_{p\in B_\ell,\ q\in C_\ell}
+d(y_p^\beta(t),y_q^\beta(t))
+>\frac{1}{4\sqrt{\beta\log\beta}}.
+\]
+Thus the index set in \eqref{eq:clock} contains at least one pair
+$(p,q)\in B_\ell\times C_\ell$.
+  Moreover, for every $p\in B_\ell$, $q\in C_\ell$,
+\[
+1-\langle y_p^\beta(t),y_q^\beta(t)\rangle
+=1-\cos\nu(t)+O(e^{-\kappa\beta}).
+\]
+If a pair $(p,q)$ in this index set is not of this form, then \eqref{eq:scalar-H2-v7}--\eqref{eq:scalar-H3-v7} and \eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap} give
+\[
+1-\langle y_p^\beta(t),y_q^\beta(t)\rangle
+\ge \overline\lambda_\ell+7\gamma_{\rm tree},
+\]
+whereas $1-\cos\nu(t)=O(\log\beta/\beta)$.  Thus
+\begin{equation}
+\label{eq:terminal-clock-v7}
+\dot\tau_\beta(t)=\log\beta\,e^{\beta(1-\cos\nu(t))}(1+o(1))
+\end{equation}
+uniformly on $[t_\ell^{\beta,1},t_*)$.  Combining \eqref{eq:terminal-nu-original-v7} with \eqref{eq:terminal-clock-v7} yields
+\begin{equation}
+\label{eq:terminal-nu-accelerated-v7}
+-C_4\log\beta\sin\nu(t)
+\le \dot\nu(t)
+\le -C_3\log\beta\sin\nu(t)
+\qquad(t\in[t_\ell^{\beta,1},t_*)).
+\end{equation}
+Since $\sin u\ge u/2$ for
+$0\le u\le\left(\frac{\log\beta}{\beta}\right)^{\frac12}$,
+\eqref{eq:terminal-nu-window-v7} and \eqref{eq:terminal-nu-accelerated-v7} give
+\begin{align*}
+t_*-t_\ell^{\beta,1}
+&\le C(\log\beta)^{-1}
+\int_{\frac18\left(\frac{1}{\beta\log\beta}\right)^{\frac12}}^{
+\left(\frac{\log\beta}{\beta}\right)^{\frac12}}\frac{\mathrm du}{u}
+\\
+&=O \left(\frac{\log\log\beta}{\log\beta}\right),
+\end{align*}
+which proves \eqref{eq:terminal-time-bound-v7}.  If \eqref{eq:scalar-H1-v7}, \eqref{eq:scalar-H2-v7}, and \eqref{eq:scalar-H3-v7} hold for every $t\in[t_\ell^{\beta,1},t_\ell^{\beta,2})$, we apply this bound to finite $t_*<t_\ell^{\beta,2}$ and let $t_*\uparrow t_\ell^{\beta,2}$. The bound also rules out $t_\ell^{\beta,2}=+\infty$.  This proves \eqref{eq:t-two}.
+\end{proof}
+
+
+For the estimates on the barycenter below, set
+\[
+\mathfrak m_A:=
+\begin{cases}
+|A|, & \text{for }\eqref{USA},\\
+|A|^2, & \text{for }\eqref{SA}.
+\end{cases}
+\]
+The next lemma controls the weighted geodesic barycenter of the two active blocks during one merger.  
+The estimate holds on $[a_\beta,b_\beta]$, where $b_\beta$
+is defined below. At this time,
+\[
+\max_{p,q\in A_\ell}
+d(y_p^\beta(b_\beta),y_q^\beta(b_\beta))
+\le\frac{1}{4\sqrt{\beta\log\beta}},
+\]
+so the minimum in \eqref{eq:clock} excludes every pair
+$(p,q)\in A_\ell\times A_\ell$.
+
+\begin{lemma}
+\label{lem:stage-center-propagation}
+Fix $\ell\in\{0,\ldots,N-1\}$ and $0\le M\le M_*$, and set $B=B_\ell$, $C=C_\ell$, and $A=A_\ell$.  Let $a_\beta$ satisfy \eqref{eq:timing-entry-caps-v7}, with $s_\ell^\beta=a_\beta$ and with this value of $M$, and define
+\[
+ b_\beta:=\inf\left\{t\ge a_\beta:
+ \max_{p,q\in A}d(y_p^\beta(t),y_q^\beta(t))
+ \le\frac14\left(\frac1{\beta\log\beta}\right)^{\frac{1}{2}}\right\}.
+\]
+Assume that $b_\beta<\infty$, that $b_\beta-a_\beta=O(1)$, and that \eqref{eq:scalar-H1-v7}, \eqref{eq:scalar-H2-v7}, and \eqref{eq:scalar-H3-v7} hold on $[a_\beta,b_\beta]$.  Set
+\[
+ h_\beta:=\inf\left\{t\ge a_\beta:
+ \nu_\ell^\beta(t)=\left(\frac{\log\beta}{\beta}\right)^{\frac{1}{2}}\right\},
+\]
+and assume \eqref{eq:active-upper-assumption-v6} on $[a_\beta,h_\beta]$.  Define
+\[
+ G_\beta:=\mathrm{bar}_{\mathfrak m_B,\mathfrak m_C}
+ \bigl(z_B^\beta(a_\beta),z_C^\beta(a_\beta)\bigr).
+\]
+Then
+\begin{equation}
+\label{eq:stage-barycenter-uniform}
+ \sup_{t\in[a_\beta,b_\beta]}
+ d\left(\mathrm{bar}_{\mathfrak m_B,\mathfrak m_C}
+       \bigl(z_B^\beta(t),z_C^\beta(t)\bigr),G_\beta\right)=o(1).
+\end{equation}
+In particular, there is $\varepsilon_\beta\to0$ such that
+\begin{equation}
+\label{eq:stage-centers-partial}
+ \max_{D\in\{B,C\}}d\bigl(z_D^\beta(t),G_\beta\bigr)
+ \le \nu_\ell^\beta(t)+\varepsilon_\beta
+ \qquad(t\in[a_\beta,b_\beta]),
+\end{equation}
+and
+\[
+ d\bigl(z_A^\beta(b_\beta),G_\beta\bigr)=o(1).
+\]
+For every $D\in\cP^{(\ell)}\setminus\{B,C\}$,
+\begin{equation}
+\label{eq:stage-nonactive-centers}
+ \sup_{t\in[a_\beta,b_\beta]}
+ d\bigl(z_D^\beta(t),z_D^\beta(a_\beta)\bigr)=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We remove the superscript $\beta$ when convenient and write
+$y_i=y_{i_\ell}$, $y_j=y_{j_\ell}$, and $\nu=d(y_i,y_j)$.
+By \eqref{eq:timing-entry-caps-v7} and Definition~\ref{def:SHCP}(ii),
+there exists $\delta>0$, independent of $\beta$, such that
+\[
+\delta\le\nu(a_\beta)\le\pi-\delta
+\]
+for sufficiently large $\beta$.
+  Since $\nu(b_\beta)\le\frac14(\beta\log\beta)^{-1/2}$ by definition of $b_\beta$, continuity gives
+$a_\beta<h_\beta<b_\beta$ for large $\beta$.
+Proposition~\ref{prop:scalar-law} applies on $[a_\beta,h_\beta]$, and the estimates \eqref{eq:terminal-nu-window-v7}--\eqref{eq:terminal-nu-accelerated-v7} in the proof of Corollary~\ref{cor:timing} apply on $[h_\beta,b_\beta)$.
+In particular, $\nu(t)\le(\log\beta/\beta)^{1/2}$ on the latter interval.  With
+\[
+ L_\ell:=\overline\lambda_\ell+2\gamma_{\rm tree}<2,
+\]
+the estimates \eqref{eq:clock-active-quant} and \eqref{eq:terminal-clock-v7} give
+\begin{equation}
+\label{eq:center-clock-bound}
+ \dot\tau_\beta(t)\le C\log\beta\,e^{\beta L_\ell}
+ \qquad\text{for a.e. }t\in[a_\beta,b_\beta).
+\end{equation}
+At $t=b_\beta$,
+\[
+d(y_p^\beta(b_\beta),y_q^\beta(b_\beta))
+\le\frac{1}{4\sqrt{\beta\log\beta}}
+\qquad(p,q\in A).
+\]
+Thus no pair in $A\times A$ belongs to the index set in
+\eqref{eq:clock} at this time, and the derivation of
+\eqref{eq:center-clock-bound} applies only for $t<b_\beta$.
+The estimates on positions below extend to $t=b_\beta$
+by continuity.
+For sufficiently large $\beta$, the following inequalities hold uniformly for
+$t\in[a_\beta,b_\beta]$. By \eqref{eq:scalar-H2-v7}--\eqref{eq:scalar-H3-v7}
+and \eqref{eq:enlarged-active-vs-outside},
+\[
+1-\langle y_p^\beta(t),y_k^\beta(t)\rangle
+\ge\overline\lambda_\ell+7\gamma_{\rm tree}
+\qquad(p\in A,\ k\notin A).
+\]
+For every $D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$, we also have
+\[
+1-\langle y_p^\beta(t),y_k^\beta(t)\rangle
+\ge\overline\lambda_\ell+7\gamma_{\rm tree}
+\qquad(p\in D,\ k\notin D).
+\]
+Indeed, when $k\in A$, we use the preceding inequality with the indices exchanged, and when $k$ belongs to another inactive block, we use \eqref{eq:scalar-H2-v7} and \eqref{eq:enlarged-future-gap}. Combining these inequalities with \eqref{eq:center-clock-bound}, we obtain,
+for $p$ and $k$ in different blocks of $\cP^{(\ell)}$ with
+$\{p,k\}\not\subset A$,
+\begin{equation}
+\label{eq:center-exterior-small}
+ \dot\tau_\beta(t)b_{pk}(\tau_\beta(t))
+ \le C\log\beta\,e^{-5\gamma_{\rm tree}\beta}
+ \qquad \text{for a.e. }t\in[a_\beta,b_\beta).
+\end{equation}
+There are no such pairs when $A=[n]$.
+
+We first estimate the terms indexed by $k\in D$ in the equation for $\dot y_p$, with $p\in D\in\cP^{(\ell)}$. 
+The clock always satisfies
+$\dot\tau_\beta(t)\le\log\beta\,e^{2\beta}$ for large $\beta$, and $b_{pk}(\tau_\beta(t))\le1$ in both models.  For $p,k\in D\in\cP^{(\ell)}$,
+$\lvert\proj{y_p(t)}y_k(t)\rvert=\sin d(y_p(t),y_k(t))\le d(y_p(t),y_k(t))\le e^{-\kappa\beta}$ by \eqref{eq:scalar-H1-v7}. So 
+\begin{equation}
+\label{eq:center-internal-small}
+\left|\dot\tau_\beta(t)\sum_{k\in D}
+ b_{pk}(\tau_\beta(t))\proj{y_p(t)}y_k(t)\right|
+ \le C\log\beta\,e^{-(\kappa-2)\beta}.
+\end{equation}
+This estimate keeps the factor $\log\beta\,e^{2\beta}$ and it uses $\kappa>4$.
+Together with \eqref{eq:center-exterior-small}, this gives
+\[
+|\dot y_p(t)|
+\le C\log\beta\left(
+e^{-(\kappa-2)\beta}+e^{-5\gamma_{\rm tree}\beta}\right)
+\]
+for every $D\in\cP^{(\ell)}\setminus\{B,C\}$, every $p\in D$,
+and almost every $t\in[a_\beta,b_\beta)$.
+  Since $b_\beta-a_\beta=O(1)$, integrating and Lemma~\ref{lem:tight-geometry} prove \eqref{eq:stage-nonactive-centers}.
+
+On $[a_\beta,h_\beta]$, replacing the particles of $C$ by $y_j$ in the equation for $y_i$, and those of $B$ by $y_i$ in the equation for $y_j$, gives
+\begin{equation}
+\label{eq:center-reduced-pair}
+\begin{aligned}
+ \dot y_i(t)&=\alpha_B\log\beta\,(1+e_B(t))\proj{y_i(t)}y_j(t)+R_B(t),\\
+ \dot y_j(t)&=\alpha_C\log\beta\,(1+e_C(t))\proj{y_j(t)}y_i(t)+R_C(t),
+\end{aligned}
+\end{equation}
+where
+\[
+ (\alpha_B,\alpha_C)=
+ \begin{cases}
+ (\frac{|C|}{n},\frac{|B|}{n}),&\eqref{USA},\\
+ (\frac{|C|}{|B|},\frac{|B|}{|C|}),&\eqref{SA},
+ \end{cases}
+ \qquad
+ |e_B(t)|+|e_C(t)|\le C\beta^{-\frac{1}{3}},
+\]
+and, for some $\eta>0$ independent of $\beta$,
+\[
+ |R_B(t)|+|R_C(t)|\le C e^{-\eta\beta}.
+\]
+For $i=i_\ell$ and $j=j_\ell$, all weights below are evaluated at $\tau_\beta(t)$.
+By \eqref{eq:scalar-H1-v7}, uniformly on $[a_\beta,h_\beta]$,
+\[
+ \bigl|\langle y_i(t),y_k(t)-y_j(t)\rangle\bigr|
+ +\bigl|\proj{y_i(t)}(y_k(t)-y_j(t))\bigr|
+ \le Ce^{-\kappa\beta}
+ \qquad(k\in C).
+\]
+Consequently,
+\[
+ b_{ik}(\tau_\beta(t))=b_{ij}(\tau_\beta(t))\bigl(1+O(\beta e^{-\kappa\beta})\bigr),
+\]
+and hence
+\[
+ \left|
+ \sum_{k\in C}b_{ik}(\tau_\beta(t))\proj{y_i(t)}y_k(t)
+ -|C|b_{ij}(\tau_\beta(t))\proj{y_i(t)}y_j(t)
+ \right|
+ \le C\beta e^{-\kappa\beta}b_{ij}(\tau_\beta(t)).
+\]
+The estimate \eqref{eq:clock-active-quant} therefore yields, almost everywhere on $[a_\beta,h_\beta]$,
+\[
+ \dot\tau_\beta(t)
+ \left|
+ \sum_{k\in C}b_{ik}(\tau_\beta(t))\proj{y_i(t)}y_k(t)
+ -|C|b_{ij}(\tau_\beta(t))\proj{y_i(t)}y_j(t)
+ \right|
+ \le C\beta\log\beta\,e^{-\kappa\beta}.
+\]
+The corresponding estimate for the equation of $y_j$ follows by interchanging $B$ and $C$.
+Combining these inequalities with \eqref{eq:center-internal-small} and \eqref{eq:center-exterior-small} gives \eqref{eq:center-reduced-pair}, with
+\[
+ |R_B(t)|+|R_C(t)|\le Ce^{-\eta\beta}
+ \qquad\text{for any }0<\eta<\min\{\kappa-2,5\gamma_{\rm tree}\}.
+\]
+The relative errors $e_B,e_C$ incorporate the clock error $\varepsilon_\tau^\beta$ in \eqref{eq:clock-active-quant} and, for \eqref{SA}, the denominator errors in \eqref{eq:SA-denominator-B}.
+
+For fixed positive weights $a,b$, let
+$F_{a,b}(p,q):=\mathrm{bar}_{a,b}(p,q)$.
+The map $F_{a,b}$ is smooth on
+$\{(p,q)\in(\Sph)^2:d(p,q)<\pi\}$, and for every
+$\delta\in(0,\pi)$ there exists $C_{a,b,\delta}>0$ such that
+\[
+\|DF_{a,b}(p,q)\|\le C_{a,b,\delta}
+\qquad\bigl(d(p,q)\le\pi-\delta\bigr),
+\]
+also when $p=q$.
+Indeed, putting $s=b/(a+b)$ and $\theta=d(p,q)$, its formula is
+\[
+ F_{a,b}(p,q)
+ =\frac{\sin((1-s)\theta)}{\sin\theta}\,p
+  +\frac{\sin(s\theta)}{\sin\theta}\,q.
+\]
+At $\theta=0$ the two coefficients extend smoothly as functions of
+$\theta^2$, and hence as functions of $1-\langle p,q\rangle$.
+If $a\alpha_B=b\alpha_C$, this map satisfies the identity
+\begin{equation}
+\label{eq:barycenter-differential-invariant}
+ DF_{a,b}(p,q)
+ \bigl[\alpha_B\proj{p}q,\alpha_C\proj{q}p\bigr]=0.
+\end{equation}
+For $p\ne q$, let $\theta=d(p,q)\in(0,\pi)$. The identities
+\[
+\proj{p}q=q-\cos\theta\,p,
+\qquad
+\proj{q}p=p-\cos\theta\,q
+\]
+show that these vectors are tangent to the circle
+$\operatorname{span}\{p,q\}\cap\Sph$, at $p$ and $q$, respectively.
+We choose oriented arclength coordinates $u,v$ for $p,q$ on this circle,
+with $v-u=\theta$.
+Along the vector field in
+\eqref{eq:barycenter-differential-invariant},
+\[
+u'=\alpha_B\sin\theta,\qquad
+v'=-\alpha_C\sin\theta.
+\]
+The coordinate of $F_{a,b}(p,q)$ is $\frac{au+bv}{a+b}$, and
+\[
+\left(\frac{au+bv}{a+b}\right)'
+=\frac{a\alpha_B-b\alpha_C}{a+b}\sin\theta=0.
+\]
+This proves \eqref{eq:barycenter-differential-invariant} for $p\ne q$.
+For $p=q$, we have $\proj{p}q=\proj{q}p=0$, so
+\[
+DF_{a,b}(p,p)[0,0]=0.
+\]
+We apply this identity with $a=\mathfrak m_B$ and $b=\mathfrak m_C$.  In both models $a\alpha_B=b\alpha_C$.
+Since $1-\cos\nu(t)\le L_\ell<2$, we have $\nu(t)\le\pi-\delta_\ell$ for some $\delta_\ell>0$ independent of $t$ and $\beta$. Differentiating $F_{a,b}(y_i(t),y_j(t))$ in \eqref{eq:center-reduced-pair} consequently gives
+\[
+ \left|\frac{\mathrm d}{\mathrm dt}F_{a,b}(y_i(t),y_j(t))\right|
+ \le C\beta^{-\frac{1}{3}}\log\beta\sin\nu(t)+C e^{-\eta\beta}.
+\]
+By \eqref{eq:scalar-u-quant},
+\[
+ \int_{a_\beta}^{h_\beta}\log\beta\sin\nu(t)\,\mathrm dt
+ \le C\bigl(\nu(a_\beta)-\nu(h_\beta)\bigr)\le C.
+\]
+Integrating these estimates, we obtain
+\[
+\sup_{t\in[a_\beta,h_\beta]}
+d\left(F_{a,b}(y_i(t),y_j(t)),
+F_{a,b}(y_i(a_\beta),y_j(a_\beta))\right)=o(1).
+\]
+By Lemma~\ref{lem:tight-geometry},
+\[
+\sup_{t\in[a_\beta,h_\beta]}
+\bigl(d(y_i(t),z_B(t))+d(y_j(t),z_C(t))\bigr)
+\le Ce^{-\kappa\beta}.
+\]
+The bound on $DF_{a,b}$ therefore gives
+\[
+\sup_{t\in[a_\beta,h_\beta]}
+d\bigl(F_{a,b}(y_i(t),y_j(t)),
+       F_{a,b}(z_B(t),z_C(t))\bigr)
+\le Ce^{-\kappa\beta}.
+\]
+Since $G_\beta=F_{a,b}(z_B(a_\beta),z_C(a_\beta))$, the preceding
+variation estimate and the triangle inequality yield
+\[
+\sup_{t\in[a_\beta,h_\beta]}
+d\bigl(F_{a,b}(z_B(t),z_C(t)),G_\beta\bigr)
+\le 2Ce^{-\kappa\beta}+o(1)=o(1).
+\]
+This proves \eqref{eq:stage-barycenter-uniform} on $[a_\beta,h_\beta]$.
+
+We now prove
+\[
+\sup_{t\in[h_\beta,b_\beta]}
+d\left(F_{a,b}(y_i(t),y_j(t)),
+F_{a,b}(y_i(h_\beta),y_j(h_\beta))\right)=o(1).
+\]
+For $(p,k)\in(B\times C)\cup(C\times B)$,
+\eqref{eq:terminal-clock-v7} and \eqref{eq:scalar-H1-v7} give
+\[
+\dot\tau_\beta(t)b_{pk}(\tau_\beta(t))
+=\log\beta\,(1+o(1))
+\begin{cases}
+\frac{1}{n},&\eqref{USA},\\[1mm]
+\frac{1}{Z_p^\beta(\tau_\beta(t))},&\eqref{SA},
+\end{cases}
+\]
+uniformly for almost every $t\in[h_\beta,b_\beta)$.
+Since $1\le Z_p^\beta(\tau_\beta(t))\le n$, we have
+\[
+0\le\dot\tau_\beta(t)b_{pk}(\tau_\beta(t))\le C\log\beta.
+\]
+Also, by \eqref{eq:scalar-H1-v7},
+\[
+|\proj{y_p(t)}y_k(t)|
+\le\sin\nu(t)+Ce^{-\kappa\beta}
+\qquad
+\bigl((p,k)\in(B\times C)\cup(C\times B)\bigr).
+\]
+Together with \eqref{eq:center-exterior-small} and
+\eqref{eq:center-internal-small}, these inequalities give
+\begin{equation}
+\label{eq:terminal-particle-velocity}
+|\dot y_p(t)|
+\le C\log\beta\sin\nu(t)+Ce^{-\eta\beta}
+\qquad
+\text{for a.e. }t\in[h_\beta,b_\beta),\quad p\in A.
+\end{equation}
+The upper inequality in \eqref{eq:terminal-nu-accelerated-v7} yields
+\[
+ \int_{h_\beta}^{b_\beta}\log\beta\sin\nu(t)\,\mathrm dt
+ \le C\nu(h_\beta)
+ =C\left(\frac{\log\beta}{\beta}\right)^{\frac{1}{2}}=o(1).
+\]
+Integrating \eqref{eq:terminal-particle-velocity}, we obtain
+\[
+\sup_{t\in[h_\beta,b_\beta]}\max_{p\in A}
+d\bigl(y_p^\beta(t),y_p^\beta(h_\beta)\bigr)=o(1).
+\]
+By Lemma~\ref{lem:tight-geometry} and the triangle inequality, we also have
+\[
+\sup_{t\in[h_\beta,b_\beta]}\max_{D\in\{B,C\}}
+d\bigl(z_D^\beta(t),z_D^\beta(h_\beta)\bigr)=o(1).
+\]
+Smoothness of $F_{a,b}$ proves \eqref{eq:stage-barycenter-uniform} up to $b_\beta$.
+
+For every $t\in[a_\beta,b_\beta]$, the definition of the weighted geodesic
+barycenter gives
+\[
+\begin{aligned}
+d\bigl(z_B(t),F_{a,b}(z_B(t),z_C(t))\bigr)
+&=\frac{b}{a+b}\,d(z_B(t),z_C(t)),\\
+d\bigl(z_C(t),F_{a,b}(z_B(t),z_C(t))\bigr)
+&=\frac{a}{a+b}\,d(z_B(t),z_C(t)).
+\end{aligned}
+\]
+Since $a,b>0$, the triangle inequality, \eqref{eq:stage-barycenter-uniform},
+\eqref{eq:scalar-H1-v7}, and Lemma~\ref{lem:tight-geometry} imply
+\[
+\begin{aligned}
+\max_{D\in\{B,C\}}d(z_D(t),G_\beta)
+&\le d(z_B(t),z_C(t))
+ +d\bigl(F_{a,b}(z_B(t),z_C(t)),G_\beta\bigr)\\
+&\le\nu(t)+Ce^{-\kappa\beta}+o(1),
+\end{aligned}
+\]
+uniformly for $t\in[a_\beta,b_\beta]$. This proves
+\eqref{eq:stage-centers-partial}.
+
+By the definition of $b_\beta$ and continuity,
+\[
+\max_{p,q\in A}d(y_p(b_\beta),y_q(b_\beta))
+\le\frac{1}{4\sqrt{\beta\log\beta}}.
+\]
+For $D\in\{B,C\}$, we fix $p\in D$. Applying
+Lemma~\ref{lem:tight-geometry} to $A$ and $D$, and using
+$d(x,x')\le\frac{\pi}{2}|x-x'|$ on the unit sphere, we obtain
+\[
+\begin{aligned}
+d(z_A(b_\beta),z_D(b_\beta))
+&\le d(z_A(b_\beta),y_p(b_\beta))
+ +d(y_p(b_\beta),z_D(b_\beta))\\
+&\le\frac{C}{\sqrt{\beta\log\beta}}=o(1).
+\end{aligned}
+\]
+Moreover, $\nu(b_\beta)\le\frac{1}{4\sqrt{\beta\log\beta}}$, so
+\eqref{eq:stage-centers-partial} gives $d(z_B(b_\beta),G_\beta)=o(1)$.
+Consequently,
+\[
+\begin{aligned}
+d(z_A(b_\beta),G_\beta)
+&\le d(z_A(b_\beta),z_B(b_\beta))
+ +d(z_B(b_\beta),G_\beta)\\
+&=o(1),
+\end{aligned}
+\]
+which proves the limit claimed for the parent center.
+\end{proof}
+
+  
+
+\section{Induction over the merger tree}
+\label{sec:induction}
+
+ 
+The main estimate in the proof of Theorem~\ref{thm:main} is the following theorem, which locates the time interval during which the $\ell$-th merger is completed, and shows that no later merger is completed during this interval.
+
+\begin{theorem}
+\label{thm:cascade}
+In the setting of Theorem~\ref{thm:main}, for all sufficiently large $\beta$ and every $\ell\in\{0,\ldots,N-1\}$, there exist $T_{\ell+1}^{\beta,-}<T_{\ell+1}^{\beta,+}$ such that
+\begin{equation}
+\max_{i,j\in A_\ell}d(y_i^\beta(T_{\ell+1}^{\beta,+}),y_j^\beta(T_{\ell+1}^{\beta,+}))
+\le\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}.
+\label{eq:main-formal-completion}
+\end{equation}
+Moreover, $\max_{i,j\in A_m}d(y_i^\beta(t),y_j^\beta(t))>\left(\frac{1}{\beta\log\beta}\right)^{\frac12}$ for all $t\in[T_{\ell+1}^{\beta,-},T_{\ell+1}^{\beta,+}]$ and all $m\in\{\ell+1,\ldots,N-1\}$, and
+\begin{equation}
+\label{eq:jump-window-est}
+T_{\ell+1}^{\beta,-} = T_{\ell+1}+O \left(\frac{\log\log\beta}{\log\beta}\right),
+\qquad
+T_{\ell+1}^{\beta,+}-T_{\ell+1}^{\beta,-}
+=O \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and \ref{thm:cascade}]
+Put
+\begin{equation*}
+M_\ell:=2\ell+1,
+\qquad
+H_\ell:=1+\frac1{2c_\ell}.
+\end{equation*}
+We first prove that there exists $C_*>0$, independent of $\beta$, such that
+\[
+\max_{D\in\cP^{(0)}}\max_{i,j\in D}
+d(x_i^\beta(C_*\beta),x_j^\beta(C_*\beta))
+\le e^{-2\kappa\beta}
+\]
+for all sufficiently large $\beta$. Set
+\begin{equation*}
+    b_{\rm init}:=\frac12\min_{\substack{D,E\in\cP^{(0)}\\ D\neq E}}
+    \bigl(1-\cos \dist(S_D,S_E)\bigr)>0.
+\end{equation*}
+Indeed, if $D,E\in\cP^{(0)}$ are distinct, let $r$ be the first stage such that $D$ and $E$ lie in different children of $A_r$.  By Definition~\ref{def:SHCP}(i), $S_D$ and $S_E$ are contained in those two child caps, and Definition~\ref{def:SHCP}(ii) gives
+\[
+1-\cos\dist(S_D,S_E)\ge \underline\lambda_r>0.
+\]
+We choose $C_*$ as in Lemma~\ref{lem:block-contraction} and set
+$\tau_0^\beta:=C_*\beta$.  Put $\varepsilon_\beta=(\beta\log\beta)^{-1/2}$.
+We show that
+\[
+d(x_i^\beta(\tau),w_D)\le2\varepsilon_\beta
+\qquad
+(D\in\cP^{(0)},\ i\in D,\ 0\le\tau\le\tau_0^\beta).
+\]
+By \eqref{eq:initial-visible-preparation},
+$d(x_i^\beta(0),w_D)\le\varepsilon_\beta<2\varepsilon_\beta$
+for every $D\in\cP^{(0)}$ and $i\in D$.
+We argue by contradiction and suppose that there exist
+$D\in\cP^{(0)}$, $i\in D$, and $\tau\in(0,\tau_0^\beta]$
+such that $d(x_i^\beta(\tau),w_D)=2\varepsilon_\beta$.
+We denote the first such time by $\sigma_\beta$, and choose
+$D_0\in\cP^{(0)}$ and $i_0\in D_0$ such that
+\[
+d(x_{i_0}^\beta(\sigma_\beta),w_{D_0})=2\varepsilon_\beta.
+\]
+By the definition of $\sigma_\beta$,
+\[
+d(x_i^\beta(\tau),w_E)\le2\varepsilon_\beta
+\qquad
+(E\in\cP^{(0)},\ i\in E,\ 0\le\tau\le\sigma_\beta).
+\]
+In particular, if $k\notin D$ and $E\in\cP^{(0)}$ contains $k$,
+then $E\ne D$ and $x_k^\beta(\tau)\in S(w_E,2\varepsilon_\beta)$.
+Since
+\[
+\min_{\substack{D,E\in\cP^{(0)}\\D\ne E}}
+\dist(S_D,S_E)>0
+\]
+and $d(w_D,w_E)\ge\dist(S_D,S_E)$, with these cap distances independent of $\beta$, for all sufficiently
+large $\beta$,
+\[
+1-\cos\dist\bigl(x_k^\beta(\tau),S(w_D,2\varepsilon_\beta)\bigr)
+\ge b_{\rm init}
+\qquad(D\in\cP^{(0)},\ k\notin D,\ 0\le\tau\le\sigma_\beta).
+\]
+We apply Lemma~\ref{lem:cap-drift} to $D_0$ on $[0,\sigma_\beta]$,
+with $r=\eta=\varepsilon_\beta$ and $1-\cos\sigma=b_{\rm init}$.
+Estimate \eqref{eq:cap-drift-stopping-est} and
+$\sigma_\beta\le\tau_0^\beta=C_*\beta$ give
+\[
+\begin{aligned}
+\min_{i\in D_0}\langle x_i^\beta(\sigma_\beta),w_{D_0}\rangle
+&\ge\cos\varepsilon_\beta-C\sigma_\beta e^{-\beta b_{\rm init}}\\
+&\ge\cos\varepsilon_\beta-C\beta e^{-\beta b_{\rm init}}\\
+&>\cos(2\varepsilon_\beta)
+\end{aligned}
+\]
+for sufficiently large $\beta$, since
+$\cos\varepsilon_\beta-\cos(2\varepsilon_\beta)\ge c\varepsilon_\beta^2$
+and $\beta e^{-\beta b_{\rm init}}=o(\varepsilon_\beta^2)$.
+Thus $d(x_{i_0}^\beta(\sigma_\beta),w_{D_0})<2\varepsilon_\beta$,
+contradicting the defining equality for $\sigma_\beta$.
+Consequently,
+\[
+x_i^\beta(\tau)\in S(w_D,2\varepsilon_\beta)
+\subset S(w_D,r_D+\beta^{-\frac{1}{4}})
+\qquad(0\le\tau\le\tau_0^\beta,\ D\in\cP^{(0)},\ i\in D),
+\]
+and, for every $D,E\in\cP^{(0)}$ with $D\ne E$, every $i\in D$,
+$j\in E$, and every $\tau\in[0,\tau_0^\beta]$,
+\[
+1-\bigl\langle x_i^\beta(\tau),x_j^\beta(\tau)\bigr\rangle
+\ge b_{\rm init}>0.
+\]
+Lemma~\ref{lem:block-contraction}, applied to each initial block with $b_*=b_{\rm init}$ and using \eqref{eq:initial-visible-preparation}, then gives
+\begin{align*}
+&\max_{D\in\cP^{(0)}}\max_{a,b\in D}d(x_{a}^\beta(\tau_0^\beta),x_{b}^\beta(\tau_0^\beta))
+\le e^{-2\kappa\beta},\\
+&x_{i}^\beta(\tau_0^\beta)\in S(w_D,r_D+\beta^{-\frac14}),\\
+&\hspace{2em}D\in\cP^{(0)},\ i\in D,
+\qquad
+\max_{D\in\cP^{(0)}}
+d\left(
+\frac{\sum_{i\in D}x_i^\beta(\tau_0^\beta)}
+{\left|\sum_{i\in D}x_i^\beta(\tau_0^\beta)\right|},
+w_D\right)=o(1).
+\end{align*}
+The shifted trajectory $\mathsf{S}_{\tau_0^\beta}X_\beta$ solves the same system with initial datum $X_\beta(\tau_0^\beta)$, so the induction may be run from $\tau=0$ for this trajectory.  To keep notation light inside the proof, we write $X_\beta$ for $\mathsf{S}_{\tau_0^\beta}X_\beta$ inside the induction.  For $\ell=0$, set $s_0^\beta:=0$.  Then
+\begin{align*}
+&\max_{D\in\cP^{(0)}}\max_{a,b\in D}d(y_{a}^\beta(0),y_{b}^\beta(0))
+\le e^{-2\kappa\beta},\\
+&y_{i}^\beta(0)\in S(w_D,r_D+M_0\beta^{-\frac14})
+\qquad(D\in\cP^{(0)},\ i\in D),\\
+&\max_{D\in\cP^{(0)}}d(z_D^\beta(0),\zeta_D)=o(1).
+\end{align*}
+Assume, for some $\ell\in\{0,\ldots,N-1\}$, that
+\begin{align}
+&s_\ell^\beta=T_\ell+O \left(\frac{\log\log\beta}{\log\beta}\right),
+\label{eq:ind-entry-time-v7}\\
+&\max_{D\in\cP^{(\ell)}}\max_{a,b\in D}d(y_{a}^\beta(s_\ell^\beta),y_{b}^\beta(s_\ell^\beta))
+\le e^{-2\kappa\beta},
+\label{eq:ind-entry-diam-v7}\\
+&y_{i}^\beta(s_\ell^\beta)\in S(w_D,r_D+M_\ell\beta^{-\frac14})
+\quad(D\in\cP^{(\ell)},\ D\subsetneq[n],
+\ i\in D),
+\label{eq:ind-entry-caps-v7}\\
+&\max_{D\in\cP^{(\ell)}}d(z_D^\beta(s_\ell^\beta),\zeta_D)=o(1).
+\label{eq:ind-entry-centers-v9}
+\end{align}
+Define
+\begin{align*}
+\sigma_1&:=\inf\Bigl\{t\ge s_\ell^\beta:\;
+\exists D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\},\ D\subsetneq[n],\exists i\in D\\ &\hspace{3cm}\text{ such that } y_{i}^\beta(t)\notin S(w_D,r_D+(M_\ell+1)\beta^{-\frac14})\Bigr\},\\
+\sigma_2&:=\inf\Bigl\{t\ge s_\ell^\beta:\;
+A_\ell\subsetneq[n],\ \exists i\in A_\ell\text{ such that } y_{i}^\beta(t)\notin S(w_{A_\ell},r_{A_\ell}+(M_\ell+1)\beta^{-\frac14})\Bigr\},\\
+\sigma_3&:=\inf\left\{t\ge s_\ell^\beta:
+\exists D\in\cP^{(\ell)},
+\max_{a,b\in D}d(y_{a}^\beta(t),y_{b}^\beta(t))>e^{-\kappa\beta}\right\},\\
+\sigma_4&:=\inf\left\{t\ge s_\ell^\beta:
+\exists m\in\{\ell+1,\ldots,N-1\},\max_{i,j\in A_m}d(y_i^\beta(t),y_j^\beta(t))
+\le\left(\frac{1}{\beta\log\beta}\right)^{\frac12}\right\},\\
+\sigma_5&:=\inf\{t\ge s_\ell^\beta:
+1-\rho_\ell^\beta(t)>\overline\lambda_\ell+2\gamma_{\rm tree}\},\\
+\sigma_6&:=\inf\left\{t\ge s_\ell^\beta:
+\nu_\ell^\beta(t)=\left(\frac{\log\beta}{\beta}\right)^{\frac12}\right\},\\
+\sigma&:=(s_\ell^\beta+H_\ell)
+\wedge\sigma_1\wedge\sigma_2\wedge\sigma_3\wedge\sigma_4\wedge\sigma_5\wedge\sigma_6 .
+\end{align*}
+The estimates below are on $[s_\ell^\beta,\sigma]$.
+
+From \eqref{eq:ind-entry-caps-v7}, \eqref{eq:active-upper-enlarged}, and
+$C_{\rm geo}\beta^{-\frac14}\le\gamma_{\rm tree}$,
+\begin{equation*}
+1-\rho_\ell^\beta(s_\ell^\beta)
+\le\overline\lambda_\ell+\gamma_{\rm tree}+o(1)
+<\overline\lambda_\ell+2\gamma_{\rm tree}.
+\end{equation*}
+By Proposition~\ref{prop:scalar-law}, on $[s_\ell^\beta,\sigma]$,
+\begin{equation}
+\label{eq:rho-positive-v7}
+\dot\rho_\ell^\beta(t)
+\ge \frac12c_\ell(1-\rho_\ell^\beta(t)^2)\log\beta>0 .
+\end{equation}
+Therefore $\sigma_5$ cannot be equal to $\sigma$.
+
+Let $J=[s_\ell^\beta,\sigma]$.  By \eqref{eq:clock-active-quant} and \eqref{eq:active-upper-assumption-v6},
+\begin{equation}
+\label{eq:original-length-stage-v7}
+\tau_\beta(\sigma)-\tau_\beta(s_\ell^\beta)
+\le C H_\ell\log\beta\,
+\exp\{\beta(\overline\lambda_\ell+2\gamma_{\rm tree})\}.
+\end{equation}
+For $D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$, $D\subsetneq[n]$, the definitions of $\sigma_1,\sigma_2$ and \eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap} give, for $t<\sigma_1\wedge\sigma_2$,
+\begin{equation}
+\label{eq:cap-sigma-sep-v7}
+1-\cos\dist\left(y_k^\beta(t),S(w_D,r_D+(M_\ell+1)\beta^{-\frac14})\right)
+\ge\overline\lambda_\ell+7\gamma_{\rm tree}
+\qquad(k\notin D).
+\end{equation}
+If $A_\ell\subsetneq[n]$, then \eqref{eq:enlarged-active-vs-outside} gives, for $t<\sigma_1\wedge\sigma_2$,
+\begin{equation*}
+1-\cos\dist\left(y_k^\beta(t),S(w_{A_\ell},r_{A_\ell}+(M_\ell+1)\beta^{-\frac14})\right)
+\ge\overline\lambda_\ell+7\gamma_{\rm tree}
+\qquad(k\notin A_\ell).
+\end{equation*}
+We apply Lemma~\ref{lem:cap-drift} to each inactive block $D$
+and, if $A_\ell\subsetneq[n]$, to $D=A_\ell$.
+In the latter case, \eqref{eq:ind-entry-caps-v7} and
+Definition~\ref{def:SHCP}(i) give
+\[
+d(y_i^\beta(s_\ell^\beta),w_{A_\ell})
+\le r_{A_\ell}+M_\ell\beta^{-\frac14}
+\qquad(i\in A_\ell).
+\]
+Together with \eqref{eq:original-length-stage-v7} and
+\eqref{eq:cap-sigma-sep-v7}, Lemma~\ref{lem:cap-drift} gives
+\begin{equation}
+\label{eq:cap-drift-small-v6}
+\min_{i\in D}\langle y_i^\beta(t),w_D\rangle
+\ge \cos(r_D+M_\ell\beta^{-\frac{1}{4}})
+-C\log\beta\,e^{-5\gamma_{\rm tree}\beta}
+\qquad(t\in J).
+\end{equation}
+Since
+\begin{equation*}
+\cos(r_D+M_\ell\beta^{-\frac14})
+-
+\cos(r_D+(M_\ell+1)\beta^{-\frac14})
+\ge c_D\beta^{-\frac12}
+\end{equation*}
+for $\beta$ large, \eqref{eq:cap-drift-small-v6} implies
+$\sigma_1\neq\sigma$ and $\sigma_2\neq\sigma$.
+
+For $D\in\cP^{(\ell)}$, \eqref{eq:qij-gronwall-v7} gives
+\begin{equation}
+\label{eq:q-stage-gronwall-v7}
+q_{ij}(\tau_\beta(t))
+\le C e^{-4\kappa\beta}
+\exp\left(C_0\int_{\tau_\beta(s_\ell^\beta)}^{\tau_\beta(t)}
+\mathscr L_D(\tau)\,\mathrm{d}\tau\right).
+\end{equation}
+It remains to estimate the integral.  If $D$ is not one of $B_\ell,C_\ell$, then \eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap} and \eqref{eq:original-length-stage-v7} yield
+\begin{equation}
+\label{eq:LD-nonactive-v7}
+\int\mathscr L_D(\tau)\,\mathrm{d}\tau
+\le C\log\beta\,e^{-4\gamma_{\rm tree}\beta}=o(1).
+\end{equation}
+For $D=B_\ell$ or $D=C_\ell$,
+\begin{equation*}
+\mathscr L_D(\tau_\beta(t))
+\le C(1+\beta\sin^2\nu_\ell^\beta(t))e^{-\beta(1-\cos\nu_\ell^\beta(t))}
++C(1+\beta)e^{-\beta(\overline\lambda_\ell+7\gamma_{\rm tree})}.
+\end{equation*}
+Using \eqref{eq:clock-active-quant},
+\begin{align*}
+\int_{\tau_\beta(s_\ell^\beta)}^{\tau_\beta(\sigma)}\mathscr L_D(\tau)\,\mathrm{d}\tau
+&\le C\int_{s_\ell^\beta}^{\sigma}
+(1+\beta\sin^2\nu_\ell^\beta(t))\log\beta\,\mathrm{d}t+o(1).
+\end{align*}
+On $[s_\ell^\beta,\sigma]$, \eqref{eq:scalar-u-quant} gives
+\begin{equation*}
+\dot\nu_\ell^\beta(t)
+=-c_\ell\sin\nu_\ell^\beta(t)\log\beta(1+O(\beta^{-\frac13})).
+\end{equation*}
+Hence
+\begin{align}
+\int_{s_\ell^\beta}^{\sigma}
+\beta\sin^2\nu_\ell^\beta(t)\log\beta\,\mathrm{d}t
+&\le C\beta\int_{\left(\frac{\log\beta}{\beta}\right)^{\frac12}}^{\pi}\sin u\,\mathrm{d}u
+\le C\beta,
+\notag\\
+\int_{s_\ell^\beta}^{\sigma}\log\beta\,\mathrm{d}t&\le C\log\beta .
+\label{eq:one-int-v7}
+\end{align}
+Equations \eqref{eq:LD-nonactive-v7}--\eqref{eq:one-int-v7} imply
+\begin{equation}
+\label{eq:diam-integrated-bound}
+\int_{\tau_\beta(s_\ell^\beta)}^{\tau_\beta(\sigma)}
+\mathscr L_D(\tau)\,\mathrm{d}\tau\le C_{\rm diam}\beta
+\qquad(D\in\cP^{(\ell)}).
+\end{equation}
+We now make the dependence of $C_{\rm diam}$ explicit.
+For each fixed $\kappa>4$, \eqref{eq:clock-active-quant} and
+\eqref{eq:scalar-u-quant} allow us to choose $\beta_0(\kappa)$
+such that, for $\beta\ge\beta_0(\kappa)$ and almost every
+$t\in[s_\ell^\beta,\sigma]$,
+\[
+\left|
+\frac{\dot\tau_\beta(t)}
+{\log\beta\,e^{\beta(1-\cos\nu_\ell^\beta(t))}}-1
+\right|\le\frac12,
+\qquad
+\left|
+\frac{-\dot\nu_\ell^\beta(t)}
+{c_\ell\sin\nu_\ell^\beta(t)\log\beta}-1
+\right|\le\frac12.
+\]
+Consequently,
+\[
+\begin{aligned}
+\dot\tau_\beta(t)
+&\le\frac32\log\beta\,
+ e^{\beta(1-\cos\nu_\ell^\beta(t))},\\
+-\dot\nu_\ell^\beta(t)
+&\ge\frac{c_\ell}{2}\sin\nu_\ell^\beta(t)\log\beta.
+\end{aligned}
+\]
+In particular, the change of variable $u=\nu_\ell^\beta(t)$ gives
+\[
+\begin{aligned}
+\int_{s_\ell^\beta}^{\sigma}
+\beta\sin^2\nu_\ell^\beta(t)\log\beta\,\mathrm dt
+&\le\frac{2\beta}{c_\ell}
+\int_{\nu_\ell^\beta(\sigma)}^{\nu_\ell^\beta(s_\ell^\beta)}
+\sin u\,\mathrm du\\
+&\le\frac{4\beta}{c_\ell}.
+\end{aligned}
+\]
+Also, since $\sigma-s_\ell^\beta\le H_\ell$,
+\[
+\int_{s_\ell^\beta}^{\sigma}\log\beta\,\mathrm dt
+\le H_\ell\log\beta.
+\]
+For some $K>0$ depending only on the fixed tree and model,
+\[
+\begin{aligned}
+\mathscr L_D(\tau_\beta(t))
+&\le K(1+\beta\sin^2\nu_\ell^\beta(t))
+e^{-\beta(1-\cos\nu_\ell^\beta(t))}\\
+&\quad+K(1+\beta)
+e^{-\beta(\overline\lambda_\ell+7\gamma_{\rm tree})}
+\end{aligned}
+\]
+for $D\in\{B_\ell,C_\ell\}$ and $t\in[s_\ell^\beta,\sigma]$.
+Increasing $\beta_0(\kappa)$ if necessary, we have
+\[
+\begin{aligned}
+&K(1+\beta)e^{-\beta(\overline\lambda_\ell+7\gamma_{\rm tree})}
+\bigl(\tau_\beta(\sigma)-\tau_\beta(s_\ell^\beta)\bigr)\\
+&\qquad\le
+\frac32 K H_\ell(1+\beta)\log\beta\,
+e^{-5\gamma_{\rm tree}\beta}
+\le1.
+\end{aligned}
+\]
+We therefore obtain
+\[
+\begin{aligned}
+\int_{\tau_\beta(s_\ell^\beta)}^{\tau_\beta(\sigma)}
+\mathscr L_D(\tau)\,\mathrm d\tau
+&\le\frac32 K H_\ell\log\beta+\frac{6K}{c_\ell}\beta+1\\
+&\le\left(\frac32 K H_\ell+\frac{6K}{c_\ell}+1\right)\beta.
+\end{aligned}
+\]
+For $D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$,
+\eqref{eq:LD-nonactive-v7} gives
+\[
+\int_{\tau_\beta(s_\ell^\beta)}^{\tau_\beta(\sigma)}
+\mathscr L_D(\tau)\,\mathrm d\tau
+\le C\log\beta\,e^{-4\gamma_{\rm tree}\beta}\le1
+\]
+after increasing $\beta_0(\kappa)$ if necessary.
+Since there are finitely many stages and
+$H_\ell=1+\frac{1}{2c_\ell}$, we may therefore take
+\[
+C_{\rm diam}
+=\max_{0\le\ell\le N-1}
+\left(\frac32 K H_\ell+\frac{6K}{c_\ell}+1\right).
+\]
+This choice depends only on the fixed tree and model. Thus
+\eqref{eq:diam-integrated-bound} holds with the same $C_{\rm diam}$ for all $\beta\ge\beta_0(\kappa)$, and only $\beta_0(\kappa)$ may depend on $\kappa$.
+Combining \eqref{eq:q-stage-gronwall-v7} and \eqref{eq:diam-integrated-bound}, and using \eqref{eq:kappa0-requirements},
+\begin{equation*}
+q_{ij}(\tau_\beta(t))
+\le C\exp\{-(4\kappa-C_0C_{\rm diam})\beta\}
+\le e^{-(2\kappa+1)\beta}.
+\end{equation*}
+Thus
+\begin{equation}
+\label{eq:diam-e-kappa-v7}
+\max_{i,j\in D}d(y_{i}^\beta(t),y_{j}^\beta(t))
+\le e^{-\kappa\beta},
+\end{equation}
+and $\sigma_3\neq\sigma$.
+
+Fix $m\in\{\ell+1,\ldots,N-1\}$.
+If $A_\ell\not\subset A_m$, we choose
+$D,E\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$ with
+$D\subset B_m$ and $E\subset C_m$.
+By \eqref{eq:enlarged-future-gap}, there exists $c_m>0$,
+independent of $\beta$, such that
+\[
+d(y_i^\beta(t),y_j^\beta(t))\ge c_m
+\qquad(t\in J,\ i\in D,\ j\in E).
+\]
+If $A_\ell\subset A_m$, we choose
+$D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}$ with
+$D\subset A_m\setminus A_\ell$.
+By \eqref{eq:enlarged-active-vs-outside}, there exists $c_m>0$,
+independent of $\beta$, such that
+\[
+d(y_i^\beta(t),y_j^\beta(t))\ge c_m
+\qquad(t\in J,\ i\in A_\ell,\ j\in D).
+\]
+In either case,
+\begin{equation}
+\label{eq:future-union-lower-v7}
+\inf_{t\in J}\max_{i,j\in A_m}d(y_i^\beta(t),y_j^\beta(t))
+\ge c_m>0.
+\end{equation}
+Since $\left(\frac{1}{\beta\log\beta}\right)^{\frac12}\to0$, $\sigma_4\neq\sigma$.
+
+Equations \eqref{eq:rho-positive-v7}, \eqref{eq:cap-drift-small-v6}, \eqref{eq:diam-e-kappa-v7}, and \eqref{eq:future-union-lower-v7} imply
+\begin{equation*}
+\sigma=\sigma_6
+\quad\text{or}\quad
+\sigma=s_\ell^\beta+H_\ell .
+\end{equation*}
+To rule out the second alternative without a priori supposing that $\sigma_6$ is finite, set $v(t)=\log\tan(\nu_\ell^\beta(t)/2)$.
+As in the proof of Corollary~\ref{cor:timing}, \eqref{eq:ind-entry-caps-v7} gives $v(s_\ell^\beta)=O(1)$, and
+\eqref{eq:scalar-u-quant} yields, on $[s_\ell^\beta,\sigma]$,
+\[
+v(t)=v(s_\ell^\beta)-c_\ell(t-s_\ell^\beta)\log\beta
++O(\beta^{-\frac{1}{3}}\log\beta).
+\]
+If $\sigma=s_\ell^\beta+H_\ell$ and
+\[
+\nu_\ell^\beta(t)>
+\left(\frac{\log\beta}{\beta}\right)^{\frac12}
+\qquad(t\in[s_\ell^\beta,\sigma]),
+\]
+then $v(\sigma)\ge-\frac12\log\beta+O(\log\log\beta)$.
+The displayed identity instead gives
+$v(\sigma)=-(\frac12+c_\ell)\log\beta+o(\log\beta)$, a contradiction.
+Thus $\sigma=\sigma_6<s_\ell^\beta+H_\ell$.
+Evaluating the same identity at $t=\sigma_6$, and using
+\[
+\nu_\ell^\beta(\sigma_6)
+=\left(\frac{\log\beta}{\beta}\right)^{\frac12},
+\]
+gives
+\begin{equation}
+\label{eq:sigma6-time-v7}
+\sigma_6-s_\ell^\beta
+=\frac1{2c_\ell}+O \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+Hence
+\begin{equation*}
+T_{\ell+1}^{\beta,-}:=\sigma_6.
+\end{equation*}
+Define
+\begin{equation}
+\label{eq:tplus-def-v7}
+T_{\ell+1}^{\beta,+}
+:=\inf\left\{t\ge T_{\ell+1}^{\beta,-}:
+\max_{i,j\in A_\ell}d(y_i^\beta(t),y_j^\beta(t))
+\le\frac14\left(\frac{1}{\beta\log\beta}\right)^{\frac12}\right\}.
+\end{equation}
+Let
+\begin{equation*}
+\widehat T_{\ell+1}^\beta
+:=T_{\ell+1}^{\beta,+}\wedge (T_{\ell+1}^{\beta,-}+1)
+\wedge\sigma_1\wedge\cdots\wedge\sigma_5 .
+\end{equation*}
+On $[T_{\ell+1}^{\beta,-},\widehat T_{\ell+1}^\beta)$, the hypotheses \eqref{eq:scalar-H1-v7}, \eqref{eq:scalar-H2-v7}, and \eqref{eq:scalar-H3-v7} hold by definition of $\sigma_1,\sigma_2,\sigma_3$.  Thus the second part of Corollary~\ref{cor:timing}, and in particular \eqref{eq:terminal-nu-accelerated-v7}, gives
+\begin{equation*}
+\widehat T_{\ell+1}^\beta-T_{\ell+1}^{\beta,-}
+=O \left(\frac{\log\log\beta}{\log\beta}\right)
+\end{equation*}
+and
+\begin{align*}
+\int_{T_{\ell+1}^{\beta,-}}^{\widehat T_{\ell+1}^\beta}
+(1+\beta\sin^2\nu_\ell^\beta(t))\log\beta\,dt
+&\le C\int_{\frac18\left(\frac{1}{\beta\log\beta}\right)^{\frac12}}^{
+\left(\frac{\log\beta}{\beta}\right)^{\frac12}}
+\frac{1+\beta u^2}{u}\,du
+\\
+&\le C\log\beta.
+\end{align*}
+For each inactive block $D$, and also for $D=A_\ell$ when
+$A_\ell\subsetneq[n]$, Lemma~\ref{lem:cap-drift} and
+\eqref{eq:cap-drift-small-v6} give, for every
+$t\in[T_{\ell+1}^{\beta,-},\widehat T_{\ell+1}^\beta]$,
+\begin{align*}
+\min_{i\in D}\langle y_i^\beta(t),w_D\rangle
+&\ge \min_{i\in D}\langle y_i^\beta(T_{\ell+1}^{\beta,-}),w_D\rangle
+-C\log\beta\,e^{-5\gamma_{\rm tree}\beta}\\
+&\ge \cos(r_D+M_\ell\beta^{-\frac14})
+-C'\log\beta\,e^{-5\gamma_{\rm tree}\beta}.
+\end{align*}
+Since $C'\log\beta\,e^{-5\gamma_{\rm tree}\beta}
+=o(\beta^{-\frac12})$, the inequality just after
+\eqref{eq:cap-drift-small-v6} implies, for all sufficiently large $\beta$,
+\[
+\min_{i\in D}\langle y_i^\beta(t),w_D\rangle
+>\cos(r_D+(M_\ell+1)\beta^{-\frac14}).
+\]
+Thus
+\[
+d(y_i^\beta(t),w_D)
+<r_D+(M_\ell+1)\beta^{-\frac14}
+\qquad
+\bigl(i\in D,\ 
+t\in[T_{\ell+1}^{\beta,-},\widehat T_{\ell+1}^\beta]\bigr).
+\]
+Moreover,
+\[
+\int_{\tau_\beta(T_{\ell+1}^{\beta,-})}^{\tau_\beta(\widehat T_{\ell+1}^\beta)}
+\mathscr L_D(\tau)\,\mathrm d\tau
+\le C\log\beta
+\qquad(D\in\cP^{(\ell)}).
+\]
+Hence, by \eqref{eq:q-stage-gronwall-v7},
+\[
+q_{ij}(\tau_\beta(t))
+\le e^{-(2\kappa+1)\beta}\,e^{C\log\beta}
+\le \frac18 e^{-2\kappa\beta}
+\qquad
+(t\in[T_{\ell+1}^{\beta,-},\widehat T_{\ell+1}^\beta]).
+\]
+For every $D\in\cP^{(\ell)}$ and
+$t\in[T_{\ell+1}^{\beta,-},\widehat T_{\ell+1}^\beta]$,
+\[
+\begin{aligned}
+\max_{i,j\in D}d(y_i^\beta(t),y_j^\beta(t))
+&\le2\sqrt{\max_{i,j\in D}q_{ij}(\tau_\beta(t))}\\
+&\le\frac{1}{\sqrt2}e^{-\kappa\beta}
+<e^{-\kappa\beta}.
+\end{aligned}
+\]
+Together with the preceding distance bounds, this gives
+\[
+\sigma_j\ne\widehat T_{\ell+1}^\beta
+\qquad(j\in\{1,2,3\}).
+\]
+By \eqref{eq:terminal-nu-accelerated-v7},
+\[
+1-\rho_\ell^\beta(t)\le C\frac{\log\beta}{\beta}
+<\overline\lambda_\ell+2\gamma_{\rm tree}
+\qquad
+(t\in[T_{\ell+1}^{\beta,-},\widehat T_{\ell+1}^\beta]),
+\]
+so $\sigma_5\ne\widehat T_{\ell+1}^\beta$.
+Finally, the argument leading to \eqref{eq:future-union-lower-v7},
+using \eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap}
+and
+\[
+\max_{i,j\in A_\ell}d(y_i^\beta(t),y_j^\beta(t))
+=O\left(\left(\frac{\log\beta}{\beta}\right)^{\frac12}\right)
+\qquad
+(t\in[T_{\ell+1}^{\beta,-},\widehat T_{\ell+1}^\beta]),
+\]
+gives $\sigma_4\ne\widehat T_{\ell+1}^\beta$.
+We have therefore proved
+\[
+\sigma_j\ne\widehat T_{\ell+1}^\beta
+\qquad(j\in\{1,\ldots,5\}).
+\]
+Moreover,
+$\widehat T_{\ell+1}^\beta-T_{\ell+1}^{\beta,-}
+=O(\frac{\log\log\beta}{\log\beta})$
+implies
+$\widehat T_{\ell+1}^\beta<T_{\ell+1}^{\beta,-}+1$
+for sufficiently large $\beta$.
+By the definition of $\widehat T_{\ell+1}^\beta$, we conclude that
+$\widehat T_{\ell+1}^\beta=T_{\ell+1}^{\beta,+}$, and
+\begin{equation}
+\label{eq:tplus-tminus-v7}
+T_{\ell+1}^{\beta,+}-T_{\ell+1}^{\beta,-}
+=O \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+By \eqref{eq:ind-entry-time-v7}, \eqref{eq:sigma6-time-v7}, and \eqref{eq:Tell},
+\begin{equation}
+\label{eq:tminus-limit-v7}
+T_{\ell+1}^{\beta,-}
+=T_{\ell+1}+O \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+Equations \eqref{eq:tplus-def-v7}, \eqref{eq:future-union-lower-v7},
+\eqref{eq:tplus-tminus-v7}, and \eqref{eq:tminus-limit-v7} prove
+\eqref{eq:main-formal-completion}--\eqref{eq:jump-window-est} at stage $\ell$.
+
+Assume $\ell<N-1$.  Let $\tau_+=\tau_\beta(T_{\ell+1}^{\beta,+})$, and
+set $\mathcal Q=\cP^{(\ell+1)}$.  
+Set $h_\beta:=\frac{1}{4}(\beta\log\beta)^{-\frac{1}{2}}$.
+At $\tau_+$, we have
+\[
+\max_{i,j\in D}d(x_i^\beta(\tau_+),x_j^\beta(\tau_+))
+\le h_\beta,
+\qquad
+d(x_i^\beta(\tau_+),w_D)
+\le r_D+(M_\ell+1)\beta^{-\frac{1}{4}}
+\quad(D\in\mathcal Q,\ i\in D).
+\]
+We now verify \eqref{eq:post-completion-separation-v7} on
+$[\tau_+,\tau_++C_*\beta]$.
+For distinct $D,E\in\mathcal Q$, let $r\ge\ell+1$ be the first stage such that $D$ and $E$ lie in different children of $A_r$. Definition~\ref{def:SHCP}(i)--(ii) give
+\[
+1-\cos\dist(S_D,S_E)\ge\underline\lambda_r
+\ge\underline\lambda_{\ell+1}.
+\]
+Since $M_{\ell+1}=M_\ell+2$,
+\[
+d(x_i^\beta(\tau_+),w_D)
+\le r_D+(M_\ell+1)\beta^{-\frac{1}{4}}
+<r_D+M_{\ell+1}\beta^{-\frac{1}{4}}
+\qquad(D\in\mathcal Q,\ i\in D).
+\]
+Define
+\[
+\tau_{\partial}:=\inf\Bigl\{\tau\ge\tau_+:\;
+\exists D\in\mathcal Q,\ \exists i\in D,\quad
+d(x_i^\beta(\tau),w_D)
+=r_D+M_{\ell+1}\beta^{-\frac14}\Bigr\}.
+\]
+With the convention $\inf\varnothing=+\infty$, set
+\[
+\tau_{\mathrm{stop}}:=\min\{\tau_{\partial},\,\tau_++C_*\beta\}.
+\]
+By the definition of $\tau_{\partial}$,
+\[
+d(x_i^\beta(\tau),w_D)
+\le r_D+M_{\ell+1}\beta^{-\frac{1}{4}}
+\qquad
+(D\in\mathcal Q,\ i\in D,\ \tau\in[\tau_+,\tau_{\mathrm{stop}}]).
+\]
+The Lipschitz estimate of Section~\ref{sec:margins},
+with $M=M_{\ell+1}\le M_*$, therefore gives
+\[
+\begin{gathered}
+1-\cos\dist\bigl(x_k^\beta(\tau),
+S(w_D,r_D+M_{\ell+1}\beta^{-\frac{1}{4}})\bigr)
+\ge b_{\ell+1},\\
+b_{\ell+1}:=\underline\lambda_{\ell+1}-\gamma_{\rm tree}>0
+\qquad(D\in\mathcal Q,\ k\notin D).
+\end{gathered}
+\]
+Then \eqref{eq:cap-drift-stopping-est} in Lemma~\ref{lem:cap-drift}, applied with $r=r_D+(M_\ell+1)\beta^{-1/4}$ and $r+\eta=r_D+M_{\ell+1}\beta^{-1/4}$, yields
+\[
+\min_{i\in D}\langle x_i^\beta(\tau),w_D\rangle
+\ge\cos(r_D+(M_\ell+1)\beta^{-\frac{1}{4}})
+-C\beta e^{-\beta b_{\ell+1}}.
+\]
+Since $M_{\ell+1}=M_\ell+2$, there exists $c_D>0$ such that,
+for all sufficiently large $\beta$,
+\[
+\cos(r_D+(M_\ell+1)\beta^{-\frac{1}{4}})
+-\cos(r_D+M_{\ell+1}\beta^{-\frac{1}{4}})
+\ge c_D\beta^{-\frac{1}{2}}
+>C\beta e^{-\beta b_{\ell+1}}.
+\]
+Hence \eqref{eq:cap-no-exit-condition} holds and, for every $D\in\mathcal Q$,
+\[
+\min_{i\in D}\langle x_i^\beta(\tau_{\mathrm{stop}}),w_D\rangle
+>\cos(r_D+M_{\ell+1}\beta^{-\frac14}).
+\]
+If $\tau_{\partial}\le\tau_++C_*\beta$, then
+$\tau_{\mathrm{stop}}=\tau_{\partial}$, and this strict inequality
+contradicts the definition of $\tau_{\partial}$.  Thus
+$\tau_{\partial}>\tau_++C_*\beta$ and
+$\tau_{\mathrm{stop}}=\tau_++C_*\beta$.
+Consequently,
+\[
+d(x_i^\beta(\tau),w_D)
+\le r_D+M_{\ell+1}\beta^{-\frac{1}{4}}
+\qquad
+(D\in\mathcal Q,\ i\in D,\ \tau\in[\tau_+,\tau_++C_*\beta]).
+\]
+Thus \eqref{eq:post-completion-separation-v7} holds:
+\[
+1-\langle x_i^\beta(\tau),x_k^\beta(\tau)\rangle
+\ge b_{\ell+1}
+\qquad
+(D\in\mathcal Q,\ i\in D,\ k\notin D,\ \tau\in[\tau_+,\tau_++C_*\beta]).
+\]
+Define $s_{\ell+1}^\beta$ by
+\[
+\tau_\beta(s_{\ell+1}^\beta)=\tau_++C_*\beta.
+\]
+Corollary~\ref{cor:post-merge-tightening}, now applied to every block of
+$\mathcal Q$, gives
+\[
+\max_{D\in\mathcal Q}\max_{i,j\in D}
+d(y_i^\beta(s_{\ell+1}^\beta),y_j^\beta(s_{\ell+1}^\beta))
+\le e^{-2\kappa\beta}
+\]
+and
+\begin{equation}
+\label{eq:next-time-v7}
+s_{\ell+1}^\beta-T_{\ell+1}^{\beta,+}
+\le C\frac{\beta}{\log\beta}
+ e^{-\beta(\underline\lambda_{\ell+1}-\gamma_{\rm tree})}
+=o \left(\frac{\log\log\beta}{\log\beta}\right).
+\end{equation}
+Evaluating the distance estimate proved above at
+$\tau=\tau_++C_*\beta=\tau_\beta(s_{\ell+1}^\beta)$, we obtain
+\[
+d(y_i^\beta(s_{\ell+1}^\beta),w_D)
+\le r_D+M_{\ell+1}\beta^{-\frac14}
+\qquad(D\in\mathcal Q,\ i\in D).
+\]
+Together with \eqref{eq:tplus-tminus-v7} and \eqref{eq:tminus-limit-v7},
+\eqref{eq:next-time-v7} also gives
+\[
+s_{\ell+1}^\beta
+=T_{\ell+1}+O \left(\frac{\log\log\beta}{\log\beta}\right).
+\]
+We now prove the estimate \eqref{eq:tightening-center-displacement}.
+Indeed, let $m_D=|D|^{-1}\sum_{i\in D}y_i^\beta(T_{\ell+1}^{\beta,+})$.
+Since
+\[
+\max_{i,j\in D}
+d\bigl(y_i^\beta(T_{\ell+1}^{\beta,+}),
+       y_j^\beta(T_{\ell+1}^{\beta,+})\bigr)
+\le h_\beta,
+\]
+we have
+\[
+\langle y_i^\beta(T_{\ell+1}^{\beta,+}),m_D\rangle
+\ge\cos h_\beta>0
+\qquad(i\in D).
+\]
+Since $|m_D|\le1$, 
+$\langle y_i^\beta(T_{\ell+1}^{\beta,+}),z_D^\beta(T_{\ell+1}^{\beta,+})\rangle\ge\cos h_\beta$.
+Thus
+\[
+d\bigl(y_i^\beta(T_{\ell+1}^{\beta,+}),
+       z_D^\beta(T_{\ell+1}^{\beta,+})\bigr)
+\le h_\beta\le2h_\beta
+\qquad(i\in D).
+\]
+At every time $\tau\in[\tau_+,\tau_++C_*\beta]$ for which
+\[
+d\bigl(x_i^\beta(\tau),z_D^\beta(T_{\ell+1}^{\beta,+})\bigr)
+\le4h_\beta
+\qquad(i\in D),
+\]
+every $z\in S(z_D^\beta(T_{\ell+1}^{\beta,+}),4h_\beta)$ satisfies
+\[
+|x_i^\beta(\tau)-z|
+\le d(x_i^\beta(\tau),z)\le8h_\beta
+\qquad(i\in D).
+\]
+Consequently, \eqref{eq:post-completion-separation-v7} gives
+\begin{align*}
+1-\langle x_k^\beta(\tau),z\rangle
+&\ge 1-\langle x_k^\beta(\tau),x_i^\beta(\tau)\rangle
+-|x_i^\beta(\tau)-z|\\
+&\ge b_{\ell+1}-8h_\beta
+\ge\frac{b_{\ell+1}}2
+\end{align*}
+for every $k\notin D$, every such $z$, and all sufficiently large $\beta$.
+Fix $D\in\mathcal Q$ and write
+$z_0:=z_D^\beta(T_{\ell+1}^{\beta,+})$.
+Suppose that there exist $i\in D$ and $\tau\in[\tau_+,\tau_++C_*\beta]$ such that $d(x_i^\beta(\tau),z_0)=4h_\beta$, and let $\sigma_D$
+be the first such time.  Lemma~\ref{lem:cap-drift}, applied on
+$[\tau_+,\sigma_D]$ with $w=z_0$, $r=2h_\beta$, and
+$\eta=2h_\beta$, gives
+\[
+\min_{i\in D}\langle x_i^\beta(\sigma_D),z_0\rangle
+\ge\cos(2h_\beta)-C\beta e^{-\beta b_{\ell+1}/2}.
+\]
+Since $h_\beta^2=1/(16\beta\log\beta)$,
+\[
+\frac{C\beta e^{-\beta b_{\ell+1}/2}}{h_\beta^2}
+=16C\beta^2\log\beta\,e^{-\beta b_{\ell+1}/2}\longrightarrow0,
+\]
+whereas
+\[
+\cos(2h_\beta)-\cos(4h_\beta)
+=2\sin(3h_\beta)\sin(h_\beta)\ge ch_\beta^2
+\]
+for some $c>0$ and all sufficiently large $\beta$.  Therefore
+\[
+\min_{i\in D}\langle x_i^\beta(\sigma_D),z_0\rangle
+>\cos(4h_\beta),
+\]
+contrary to the definition of $\sigma_D$.  It follows that
+\[
+d(x_i^\beta(\tau),z_0)<4h_\beta
+\qquad(i\in D,\ \tau\in[\tau_+,\tau_++C_*\beta]).
+\]
+For $t\in[T_{\ell+1}^{\beta,+},s_{\ell+1}^\beta]$, set
+$m(t):=|D|^{-1}\sum_{i\in D}y_i^\beta(t)$.  Averaging the
+corresponding scalar-product inequalities gives
+\[
+\langle m(t),z_0\rangle\ge\cos(4h_\beta)>0,
+\qquad 0<|m(t)|\le1.
+\]
+Hence
+\[
+\langle z_D^\beta(t),z_0\rangle
+=\frac{\langle m(t),z_0\rangle}{|m(t)|}
+\ge\cos(4h_\beta),
+\]
+which is equivalent to $d(z_D^\beta(t),z_0)\le4h_\beta$.
+Thus
+\begin{equation}
+\label{eq:tightening-center-displacement}
+\sup_{t\in[T_{\ell+1}^{\beta,+},s_{\ell+1}^\beta]}
+\max_{D\in\mathcal Q}
+d\bigl(z_D^\beta(t),z_D^\beta(T_{\ell+1}^{\beta,+})\bigr)
+\le4h_\beta=o(1).
+\end{equation}
+We now prove \eqref{eq:ind-entry-centers-v9} at stage $\ell+1$.  Lemma~\ref{lem:stage-center-propagation}, applied with $M=M_\ell+1$ on the interval $[s_\ell^\beta,T_{\ell+1}^{\beta,+}]$, gives
+\begin{equation*}
+\sup_{t\in[s_\ell^\beta,T_{\ell+1}^{\beta,+}]}d(z_D^\beta(t),z_D^\beta(s_\ell^\beta))=o(1)
+\qquad(D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\})
+\end{equation*}
+and
+\begin{equation*}
+d\left(z_{A_\ell}^\beta(T_{\ell+1}^{\beta,+}),
+\mathrm{bar}_{\mathfrak m_{B_\ell},\mathfrak m_{C_\ell}}
+\left(z_{B_\ell}^\beta(s_\ell^\beta),z_{C_\ell}^\beta(s_\ell^\beta)\right)\right)=o(1).
+\end{equation*}
+By continuity of $\mathrm{bar}_{a,b}$ away from antipodal pairs and
+\eqref{eq:ind-entry-centers-v9} at stage $\ell$, the preceding estimates give
+\begin{equation*}
+z_{A_\ell}^\beta(T_{\ell+1}^{\beta,+})\to
+\mathrm{bar}_{\mathfrak m_{B_\ell},\mathfrak m_{C_\ell}}
+(\zeta_{B_\ell},\zeta_{C_\ell})=\zeta_{A_\ell},
+\end{equation*}
+and $z_D^\beta(T_{\ell+1}^{\beta,+})\to\zeta_D$ for every inactive
+$D\in\cP^{(\ell)}$.  For every $D\in\mathcal Q$, the triangle
+inequality and \eqref{eq:tightening-center-displacement} therefore yield
+\begin{align*}
+d\bigl(z_D^\beta(s_{\ell+1}^\beta),\zeta_D\bigr)
+&\le d\bigl(z_D^\beta(s_{\ell+1}^\beta),
+z_D^\beta(T_{\ell+1}^{\beta,+})\bigr)
++d\bigl(z_D^\beta(T_{\ell+1}^{\beta,+}),\zeta_D\bigr)\\
+&\le4h_\beta+d\bigl(z_D^\beta(T_{\ell+1}^{\beta,+}),\zeta_D\bigr)
+\longrightarrow0.
+\end{align*}
+Consequently \eqref{eq:ind-entry-centers-v9} also holds with $\ell+1$.  Thus \eqref{eq:ind-entry-time-v7}--\eqref{eq:ind-entry-centers-v9} hold with $\ell+1$.  The induction is complete.
+
+We now consider the times $t\ge T_N^{\beta,+}$.  We apply
+Lemma~\ref{lem:stage-center-propagation} to the last stage, with
+$M=M_{N-1}+1$, on $[s_{N-1}^\beta,T_N^{\beta,+}]$.  Its hypotheses have been verified above, and
+\eqref{eq:scalar-H2-v7}--\eqref{eq:scalar-H3-v7} are void at the last stage.  Then \eqref{eq:ind-entry-centers-v9} at stage $N-1$
+and the continuity of $\mathrm{bar}_{a,b}$ give
+\[
+z_{[n]}^\beta(T_N^{\beta,+})\longrightarrow\zeta_{[n]}.
+\]
+Set $p_\beta=y_1^\beta(T_N^{\beta,+})$ and
+$h_\beta=\frac14(\beta\log\beta)^{-1/2}$.
+By \eqref{eq:main-formal-completion} with $\ell=N-1$,
+\[
+d(y_i^\beta(T_N^{\beta,+}),p_\beta)\le h_\beta
+\qquad(i\in[n]).
+\]
+With $A=[n]$ and $w=p_\beta$, the computation
+\eqref{eq:eta-derivative-cap}--\eqref{eq:cap-internal-nonneg-v7}
+gives
+\[
+\frac{\mathrm d}{\mathrm d\tau}
+\min_{i\in[n]}\langle x_i^\beta(\tau),p_\beta\rangle
+\ge0
+\]
+for almost every $\tau\ge\tau_\beta(T_N^{\beta,+})$ such that
+$\min_{i\in[n]}\langle x_i^\beta(\tau),p_\beta\rangle>0$.
+Lemma~\ref{lem:first-exit}, applied to
+$\tau\mapsto-\min_i\langle x_i^\beta(\tau),p_\beta\rangle$
+with $q=-\cos h_\beta$, therefore gives
+\[
+d(x_i^\beta(\tau),p_\beta)\le h_\beta
+\qquad\bigl(i\in[n],\ \tau\ge\tau_\beta(T_N^{\beta,+})\bigr).
+\]
+Since $y_i^\beta(t)=x_i^\beta(\tau_\beta(t))$ and
+$\tau_\beta(t)\ge\tau_\beta(T_N^{\beta,+})$ for
+$t\ge T_N^{\beta,+}$, the preceding inequality gives the first
+assertion of \eqref{eq:final-cap-confinement}.
+  In particular,
+\begin{equation}
+\label{eq:final-cap-confinement}
+\sup_{t\ge T_N^{\beta,+}}\max_i d(y_i^\beta(t),p_\beta)\le h_\beta,
+\qquad d(p_\beta,\zeta_{[n]})=o(1).
+\end{equation}
+For the second assertion, Lemma~\ref{lem:tight-geometry}, the inequality
+$d(u,v)\le\frac{\pi}{2}|u-v|$ for $u,v\in\Sph$, and the triangle
+inequality give
+\begin{align*}
+d(p_\beta,\zeta_{[n]})
+&\le d\bigl(p_\beta,z_{[n]}^\beta(T_N^{\beta,+})\bigr)
++d\bigl(z_{[n]}^\beta(T_N^{\beta,+}),\zeta_{[n]}\bigr)\\
+&\le Ch_\beta+d\bigl(z_{[n]}^\beta(T_N^{\beta,+}),\zeta_{[n]}\bigr)
+\longrightarrow0.
+\end{align*}
+Here $h_\beta\to0$, and
+$z_{[n]}^\beta(T_N^{\beta,+})\to\zeta_{[n]}$ was proved above.
+
+Let $K\subset[0,\infty)\setminus\{T_1,\ldots,T_N\}$ be compact.
+We write
+\[
+K_0=K\cap[0,T_1),\quad
+K_\ell=K\cap(T_\ell,T_{\ell+1})\quad(1\le\ell<N),
+\qquad K_N=K\cap(T_N,\infty).
+\]
+We set
+\[
+I_K:=\{\ell\in\{0,\ldots,N\}:K_\ell\ne\varnothing\},
+\qquad K=\bigcup_{\ell\in I_K}K_\ell.
+\]
+We prove the estimates on each $K_\ell$, $\ell\in I_K$.
+Each $K_\ell$ is compact, and there exists $\delta_K>0$ such that
+\[
+|t-T_j|\ge\delta_K
+\qquad(t\in K,\ j\in[N]).
+\]
+Consequently, for $\ell\in I_K$ with $\ell<N$ and all
+sufficiently large $\beta$,
+\[
+K_\ell\subset[s_\ell^\beta,T_{\ell+1}^{\beta,-}].
+\]
+Here $s_0^\beta=0$, so this inclusion also holds when $0\in K_0$.
+By \eqref{eq:diam-e-kappa-v7},
+\[
+\max_{D\in\cP^{(\ell)}}\max_{i,j\in D}
+d(y_i^\beta(t),y_j^\beta(t))
+\le e^{-\kappa\beta}
+\qquad(t\in[s_\ell^\beta,T_{\ell+1}^{\beta,-}]).
+\]
+Consequently, uniformly for $t\in K_\ell$,
+\[
+\sum_{i,j\in D}e^{\beta(\langle y_i^\beta(t),y_j^\beta(t)\rangle-1)}
+=|D|^2+o(1)
+\qquad(D\in\cP^{(\ell)}).
+\]
+For distinct $D,E\in\cP^{(\ell)}$ with
+$\{D,E\}\ne\{B_\ell,C_\ell\}$,
+\eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap}
+and \eqref{eq:cap-sigma-sep-v7} give
+\[
+1-\langle y_i^\beta(t),y_j^\beta(t)\rangle
+\ge\overline\lambda_\ell+7\gamma_{\rm tree}
+\qquad(t\in K_\ell,\ i\in D,\ j\in E).
+\]
+Hence
+\begin{equation}
+\label{eq:energy-cross-block-v7}
+\sum_{i\in D,j\in E}
+e^{\beta(\langle y_i^\beta(t),y_j^\beta(t)\rangle-1)}=o(1).
+\end{equation}
+For the active pair, integrating \eqref{eq:scalar-u-quant} from $s_\ell^\beta$ gives
+\begin{equation}
+\label{eq:stage-angle-uniform-asymptotic}
+\log\tan\frac{\nu_\ell^\beta(t)}2
+=-c_\ell(t-s_\ell^\beta)\log\beta+O(1)
++O(\beta^{-\frac{1}{3}}\log\beta).
+\end{equation}
+Since $K_\ell$ is nonempty and compact, we have
+\[
+\delta_\ell:=T_{\ell+1}-\max K_\ell>0,
+\qquad t\le T_{\ell+1}-\delta_\ell
+\quad(t\in K_\ell).
+\]
+The number $\delta_\ell$ is independent of $\beta$.
+Thus \eqref{eq:stage-angle-uniform-asymptotic} implies
+\[
+\inf_{t\in K_\ell}\beta(1-\cos\nu_\ell^\beta(t))\longrightarrow+\infty.
+\]
+For every $t\in K_\ell$, $i\in B_\ell$, and $j\in C_\ell$,
+the identity
+$\cos\nu_\ell^\beta(t)=\langle y_{i_\ell}^\beta(t),y_{j_\ell}^\beta(t)\rangle$,
+\eqref{eq:diam-e-kappa-v7}, and $|u-v|\le d(u,v)$ give
+\begin{align*}
+\left|(1-\langle y_i^\beta(t),y_j^\beta(t)\rangle)
+-(1-\cos\nu_\ell^\beta(t))\right|
+&\le |y_i^\beta(t)-y_{i_\ell}^\beta(t)|
++|y_j^\beta(t)-y_{j_\ell}^\beta(t)|\\
+&\le2e^{-\kappa\beta}.
+\end{align*}
+Since $\beta e^{-\kappa\beta}\to0$, the preceding lower bound on
+$\beta(1-\cos\nu_\ell^\beta(t))$ also gives
+\eqref{eq:energy-cross-block-v7} for $D=B_\ell$ and $E=C_\ell$.
+Consequently,
+\[
+\sup_{t\in K_\ell}
+\left|\mathsf E_\beta(Y_\beta(t))-
+\frac1{n^2}\sum_{D\in\cP^{(\ell)}}|D|^2\right|\longrightarrow0
+\qquad (\ell\in I_K,\ \ell<N).
+\]
+If $N\in I_K$, compactness gives $T_N<\min K_N$.
+Since $T_N^{\beta,+}\to T_N$, we have
+$T_N^{\beta,+}<\min K_N$ for all sufficiently large $\beta$.
+Thus, for every $t\in K_N$ and every $i,j\in[n]$,
+\eqref{eq:final-cap-confinement} and the triangle inequality give
+\[
+d(y_i^\beta(t),y_j^\beta(t))
+\le d(y_i^\beta(t),p_\beta)+d(p_\beta,y_j^\beta(t))
+\le2h_\beta.
+\]
+Consequently,
+\[
+0\le1-\mathsf E_\beta(Y_\beta(t))
+\le C\beta h_\beta^2\le\frac{C}{\log\beta}.
+\]
+This proves \eqref{eq:uniform-away}, including at $t=0$.
+
+For the measure assertion, we fix $\ell<N$ and a nonempty compact set
+$K\subset(T_\ell,T_{\ell+1})$, and set
+\[
+\delta_K:=\min K-T_\ell>0.
+\]
+Since $s_\ell^\beta\to T_\ell$ and
+$T_{\ell+1}^{\beta,-}\to T_{\ell+1}$, for all sufficiently large
+$\beta$ we have
+\[
+K\subset[s_\ell^\beta,T_{\ell+1}^{\beta,-}],
+\qquad t-s_\ell^\beta\ge\frac{\delta_K}{2}
+\quad(t\in K).
+\]
+It follows from \eqref{eq:stage-angle-uniform-asymptotic} that, for some
+$C$ independent of $t\in K$ and $\beta$,
+\[
+\log\tan\frac{\nu_\ell^\beta(t)}2
+\le-\frac{c_\ell\delta_K}{2}\log\beta+C
+\qquad(t\in K).
+\]
+Using $u\le2\tan(u/2)$ for $0\le u<\pi$, we obtain
+\[
+\sup_{t\in K}\nu_\ell^\beta(t)
+\le2e^C\beta^{-\frac{c_\ell\delta_K}{2}}\longrightarrow0.
+\]
+Let
+\[
+G_\ell^\beta:=\mathrm{bar}_{\mathfrak m_{B_\ell},\mathfrak m_{C_\ell}}
+\bigl(z_{B_\ell}^\beta(s_\ell^\beta),z_{C_\ell}^\beta(s_\ell^\beta)\bigr).
+\]
+By \eqref{eq:ind-entry-centers-v9} and the continuity of $\mathrm{bar}_{a,b}$, $G_\ell^\beta\to\zeta_{A_\ell}$.
+The estimate \eqref{eq:stage-centers-partial} of
+Lemma~\ref{lem:stage-center-propagation} then yields
+\[
+\sup_{t\in K}\max_{D\in\{B_\ell,C_\ell\}}
+d(z_D^\beta(t),\zeta_{A_\ell})\longrightarrow0,
+\]
+while \eqref{eq:stage-nonactive-centers} gives
+\[
+\sup_{t\in K}d(z_D^\beta(t),\zeta_D)\longrightarrow0
+\qquad(D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}).
+\]
+By \eqref{eq:diam-e-kappa-v7} and Lemma~\ref{lem:tight-geometry},
+\[
+\sup_{t\in K}\max_{D\in\cP^{(\ell)}}\max_{i\in D}
+d(y_i^\beta(t),z_D^\beta(t))\le Ce^{-\kappa\beta}.
+\]
+For $t\in K$, we define the probability measure on $\Sph\times\Sph$
+\[
+\pi_{\beta,t}:=
+\frac1n\sum_{i\in A_\ell}\delta_{(y_i^\beta(t),\zeta_{A_\ell})}
++\frac1n\sum_{D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}}
+\sum_{i\in D}\delta_{(y_i^\beta(t),\zeta_D)}.
+\]
+Its first marginal is $\mu_\beta(t)$.  Since
+$A_\ell=B_\ell\sqcup C_\ell$, its second marginal is
+\[
+\frac{|A_\ell|}{n}\delta_{\zeta_{A_\ell}}
++\frac1n\sum_{D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}}
+|D|\delta_{\zeta_D}
+=\mu_*^{(\ell+1)},
+\]
+where $|A_\ell|/n=(|B_\ell|+|C_\ell|)/n$.
+The definition of $\mathsf W_1$ and the triangle inequality therefore give
+\begin{align*}
+\mathsf W_1\bigl(\mu_\beta(t),\mu_*^{(\ell+1)}\bigr)
+&\le\frac1n\sum_{i\in A_\ell}d(y_i^\beta(t),\zeta_{A_\ell})\\
+&\quad+\frac1n\sum_{D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}}
+\sum_{i\in D}d(y_i^\beta(t),\zeta_D)\\
+&\le Ce^{-\kappa\beta}
++\frac{|A_\ell|}{n}\max_{D\in\{B_\ell,C_\ell\}}
+d(z_D^\beta(t),\zeta_{A_\ell})\\
+&\quad+\frac1n\sum_{D\in\cP^{(\ell)}\setminus\{B_\ell,C_\ell\}}
+|D|d(z_D^\beta(t),\zeta_D).
+\end{align*}
+By the convergence of the block centers proved above, the right-hand side tends to zero uniformly for $t\in K$. This proves \eqref{eq:measure-deterministic-limit}. For the last assertion, \eqref{eq:final-cap-confinement} gives
+\[
+\sup_{t\ge T_N^{\beta,+}}
+\mathsf W_1(\mu_\beta(t),\delta_{\zeta_{[n]}})
+\le h_\beta+d(p_\beta,\zeta_{[n]})\longrightarrow0.
+\]
+Since $T_N^{\beta,+}\to T_N$, this proves \eqref{eq:measure-final-limit}.
+\end{proof}
+  
+
+ 
+\begin{remark}[The slow manifold]
+\label{rem:slow-manifold}
+We explain how the estimates above relate to the slow-motion framework of \cite{otto2007slow}.  At stage $\ell$, the slow manifold is the set of configurations whose blocks $A\in\cP^{(\ell)}$ have diameter bounded above by $e^{-\kappa\beta}$ and lie in the enlarged caps of Section~\ref{sec:margins}, namely
+\[
+\mathcal N_\ell^\beta:=\left\{X:
+\begin{aligned}
+&\max_{A\in\cP^{(\ell)}}\max_{i,j\in A}d(x_i,x_j)\le e^{-\kappa\beta},\\
+&x_i\in S(w_A,r_A+M_\ell\beta^{-\frac14})\ \text{for every non-root }A\in\cP^{(\ell)},\ i\in A
+\end{aligned}
+\right\}.
+\]
+Lemma~\ref{lem:block-contraction} is the analogue of the attraction part of \cite[Theorem 1.1]{otto2007slow}. It is the local mechanism similar to a Polyak--\L{}ojasiewicz inequality which pulls a block of diameter bounded by $(\beta\log\beta)^{-1/2}$ back toward $\mathcal N_\ell^\beta$.  Corollary~\ref{cor:post-merge-tightening} is the same attraction estimate applied immediately after a jump, and corresponds to the initial-layer estimate described in \cite[Remark 1]{otto2007slow}.  Lemma~\ref{lem:cap-drift} is the analogue of the slow-motion part of \cite[Theorem 1.1]{otto2007slow}. On $\mathcal N_\ell^\beta$, the interactions between particles of different blocks are exponentially small by \eqref{eq:enlarged-active-vs-outside}--\eqref{eq:enlarged-future-gap}, so that the drift along the slow manifold is exponentially weak.  Proposition~\ref{prop:scalar-law} is the additional ingredient specific to our equation. It computes the one-dimensional law \eqref{eq:scalar-u-quant} by which the active pair leaves $\mathcal N_\ell^\beta$ and reaches $\mathcal N_{\ell+1}^\beta$.
+\end{remark}
+
+
+\FloatBarrier
+
+\bibliographystyle{aomplain}
+\bibliography{references}
+\end{document}
